@@ -14,7 +14,168 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      ai_insights: {
+        Row: {
+          created_at: string
+          date: string
+          id: string
+          insight_data: Json
+          module: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          date: string
+          id?: string
+          insight_data?: Json
+          module?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          date?: string
+          id?: string
+          insight_data?: Json
+          module?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      daily_entries: {
+        Row: {
+          biggest_bottleneck: string
+          biggest_win: string
+          created_at: string
+          date: string
+          discovery: number
+          group_activity: number
+          id: string
+          members: number
+          mrr: number
+          one_thing: string
+          profile_activity: number
+          real_priority: string
+          retention: number
+          tier_conversions: Json
+          traffic: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          biggest_bottleneck?: string
+          biggest_win?: string
+          created_at?: string
+          date: string
+          discovery?: number
+          group_activity?: number
+          id?: string
+          members?: number
+          mrr?: number
+          one_thing?: string
+          profile_activity?: number
+          real_priority?: string
+          retention?: number
+          tier_conversions?: Json
+          traffic?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          biggest_bottleneck?: string
+          biggest_win?: string
+          created_at?: string
+          date?: string
+          discovery?: number
+          group_activity?: number
+          id?: string
+          members?: number
+          mrr?: number
+          one_thing?: string
+          profile_activity?: number
+          real_priority?: string
+          retention?: number
+          tier_conversions?: Json
+          traffic?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      tasks: {
+        Row: {
+          category: string
+          created_at: string
+          date: string
+          id: string
+          is_completed: boolean
+          is_default: boolean
+          label: string
+          sort_order: number
+          updated_at: string
+          user_id: string
+          weight: number
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          date: string
+          id?: string
+          is_completed?: boolean
+          is_default?: boolean
+          label: string
+          sort_order?: number
+          updated_at?: string
+          user_id: string
+          weight?: number
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          date?: string
+          id?: string
+          is_completed?: boolean
+          is_default?: boolean
+          label?: string
+          sort_order?: number
+          updated_at?: string
+          user_id?: string
+          weight?: number
+        }
+        Relationships: []
+      }
+      user_settings: {
+        Row: {
+          community_name: string
+          created_at: string
+          id: string
+          membership_tiers: Json
+          mrr_goal: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          community_name?: string
+          created_at?: string
+          id?: string
+          membership_tiers?: Json
+          mrr_goal?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          community_name?: string
+          created_at?: string
+          id?: string
+          membership_tiers?: Json
+          mrr_goal?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
