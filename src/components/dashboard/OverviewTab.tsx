@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import type { useDailyEntries } from '@/hooks/useDailyEntries';
 import type { useSettings } from '@/hooks/useSettings';
 import type { useTasks } from '@/hooks/useTasks';
+import type { useMonthlyEntries } from '@/hooks/useMonthlyEntries';
 import KpiCard from './KpiCard';
 import AiStrategistCard from './AiStrategistCard';
 import StrategicSnapshot from './StrategicSnapshot';
@@ -13,11 +14,12 @@ interface Props {
   entries: ReturnType<typeof useDailyEntries>;
   settings: ReturnType<typeof useSettings>;
   tasks: ReturnType<typeof useTasks>;
+  monthly: ReturnType<typeof useMonthlyEntries>;
 }
 
 
 
-export default function OverviewTab({ entries, settings }: Props) {
+export default function OverviewTab({ entries, settings, monthly }: Props) {
   const { entries: allEntries } = entries;
   const latest = allEntries.length > 0 ? allEntries[allEntries.length - 1] : null;
   const first = allEntries.length > 0 ? allEntries[0] : null;
