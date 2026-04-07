@@ -5,6 +5,7 @@ import { useAuth } from './useAuth';
 export interface UserSettings {
   community_name: string;
   mrr_goal: number;
+  community_context: string;
 }
 
 export function useSettings() {
@@ -12,6 +13,7 @@ export function useSettings() {
   const [settings, setSettings] = useState<UserSettings>({
     community_name: '',
     mrr_goal: 5000,
+    community_context: '',
   });
   const [loading, setLoading] = useState(true);
 
@@ -27,6 +29,7 @@ export function useSettings() {
       setSettings({
         community_name: data.community_name,
         mrr_goal: Number(data.mrr_goal),
+        community_context: data.community_context ?? '',
       });
     } else {
       await supabase.from('user_settings').insert({ user_id: user.id });
@@ -41,6 +44,7 @@ export function useSettings() {
     await supabase.from('user_settings').update({
       community_name: updates.community_name ?? settings.community_name,
       mrr_goal: updates.mrr_goal ?? settings.mrr_goal,
+      community_context: updates.community_context ?? settings.community_context,
     }).eq('user_id', user.id);
     setSettings(prev => ({ ...prev, ...updates }));
   };
