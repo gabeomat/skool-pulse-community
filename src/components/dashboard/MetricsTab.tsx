@@ -158,29 +158,6 @@ export default function MetricsTab({ entries, settings }: Props) {
           </div>
         </div>
 
-        {/* Tier Conversions */}
-        {tiers.length > 0 && (
-          <div className="mb-4">
-            <label className="block text-xs font-body font-medium text-muted-foreground mb-2">📊 Log Conversions</label>
-            <div className="flex flex-wrap gap-3">
-              {tierConversions.map((tc, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <span className="text-xs font-body font-medium">{tc.label}</span>
-                  <input
-                    type="number" min={0} value={tc.count}
-                    onChange={e => {
-                      const updated = [...tierConversions];
-                      updated[i] = { ...updated[i], count: parseInt(e.target.value) || 0 };
-                      setTierConversions(updated);
-                      setDirty(true);
-                    }}
-                    className="memphis-input w-16 text-sm text-center"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
 
         <button onClick={handleSave} disabled={saving} className="memphis-btn-primary">
           {saving ? 'Saving...' : getEntryByDate(date) ? 'Update Entry' : 'Save Entry'}

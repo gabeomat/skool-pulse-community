@@ -6,7 +6,7 @@ import KpiCard from './KpiCard';
 import AiStrategistCard from './AiStrategistCard';
 import StrategicSnapshot from './StrategicSnapshot';
 import MrrGoalBar from './MrrGoalBar';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { DollarSign, Users, ShieldCheck, Activity, Calendar } from 'lucide-react';
 
 interface Props {
@@ -15,7 +15,7 @@ interface Props {
   tasks: ReturnType<typeof useTasks>;
 }
 
-const COLORS = ['hsl(12,76%,59%)', 'hsl(174,57%,39%)', 'hsl(43,76%,66%)'];
+
 
 export default function OverviewTab({ entries, settings }: Props) {
   const { entries: allEntries } = entries;
@@ -26,30 +26,10 @@ export default function OverviewTab({ entries, settings }: Props) {
     ? (((Number(latest.mrr) - Number(first.mrr)) / Number(first.mrr)) * 100).toFixed(1)
     : null;
 
-  const totalConversions = useMemo(() => {
-    return allEntries.reduce((sum, e) => {
-      const tc = e.tier_conversions as Array<{ count: number }> | null;
-      if (!tc) return sum;
-      return sum + tc.reduce((s, t) => s + (t.count || 0), 0);
-    }, 0);
-  }, [allEntries]);
-
   const avgEngagement = useMemo(() => {
     if (allEntries.length === 0) return 0;
     const total = allEntries.reduce((sum, e) => sum + e.profile_activity + e.group_activity, 0);
     return (total / (allEntries.length * 2)).toFixed(1);
-  }, [allEntries]);
-
-  const tierMixData = useMemo(() => {
-    const map: Record<string, number> = {};
-    allEntries.forEach(e => {
-      const tc = e.tier_conversions as Array<{ label: string; count: number }> | null;
-      if (!tc) return;
-      tc.forEach(t => {
-        if (t.count > 0) map[t.label] = (map[t.label] || 0) + t.count;
-      });
-    });
-    return Object.entries(map).map(([name, value]) => ({ name, value }));
   }, [allEntries]);
 
   const mrrChartData = allEntries.map(e => ({
