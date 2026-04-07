@@ -15,9 +15,10 @@ interface InsightData {
 interface Props {
   entry: DailyEntry;
   recentEntries: DailyEntry[];
+  communityContext?: string;
 }
 
-export default function AiStrategistCard({ entry, recentEntries }: Props) {
+export default function AiStrategistCard({ entry, recentEntries, communityContext }: Props) {
   const { user } = useAuth();
   const [insight, setInsight] = useState<InsightData | null>(null);
   const [loading, setLoading] = useState(false);
@@ -53,6 +54,7 @@ export default function AiStrategistCard({ entry, recentEntries }: Props) {
       const { data, error } = await supabase.functions.invoke('ai-strategist', {
         body: {
           data: {
+            community_context: communityContext || '',
             today: {
               date: entry.date, mrr: entry.mrr, retention: entry.retention,
               members: entry.members, traffic: entry.traffic, discovery: entry.discovery,
