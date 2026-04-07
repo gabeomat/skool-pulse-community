@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import type { useDailyEntries } from '@/hooks/useDailyEntries';
 import type { useSettings } from '@/hooks/useSettings';
-import type { MembershipTier } from '@/hooks/useSettings';
 import KpiCard from './KpiCard';
 import { toast } from 'sonner';
 import { DollarSign, ShieldCheck, Users, TrendingUp, Eye } from 'lucide-react';
@@ -20,7 +19,7 @@ function yesterday() {
 
 export default function MetricsTab({ entries, settings }: Props) {
   const { entries: allEntries, upsertEntry, getEntryByDate, getPreviousEntry } = entries;
-  const tiers = settings.settings.membership_tiers as MembershipTier[];
+  
 
   const [date, setDate] = useState(yesterday());
   const [form, setForm] = useState({
@@ -28,7 +27,6 @@ export default function MetricsTab({ entries, settings }: Props) {
     profile_activity: 0, group_activity: 0, one_thing: '',
     biggest_win: '', biggest_bottleneck: '', real_priority: '',
   });
-  const [tierConversions, setTierConversions] = useState<Array<{ label: string; count: number }>>([]);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
 
@@ -42,9 +40,6 @@ export default function MetricsTab({ entries, settings }: Props) {
         one_thing: existing.one_thing, biggest_win: existing.biggest_win,
         biggest_bottleneck: existing.biggest_bottleneck, real_priority: existing.real_priority,
       });
-      setTierConversions(
-        (existing.tier_conversions as Array<{ label: string; count: number }>) || tiers.map(t => ({ label: t.label, count: 0 }))
-      );
     } else {
       const prev = getPreviousEntry(date);
       if (prev) {
@@ -57,7 +52,6 @@ export default function MetricsTab({ entries, settings }: Props) {
       } else {
         setForm({ mrr: 0, retention: 0, members: 0, traffic: 0, discovery: 0, profile_activity: 0, group_activity: 0, one_thing: '', biggest_win: '', biggest_bottleneck: '', real_priority: '' });
       }
-      setTierConversions(tiers.map(t => ({ label: t.label, count: 0 })));
     }
     setDirty(false);
   }, [date, allEntries.length]);
@@ -72,7 +66,6 @@ export default function MetricsTab({ entries, settings }: Props) {
     const result = await upsertEntry({
       date,
       ...form,
-      tier_conversions: JSON.parse(JSON.stringify(tierConversions)),
     });
     setSaving(false);
     if (result?.error) {

@@ -7,7 +7,7 @@ import AiStrategistCard from './AiStrategistCard';
 import StrategicSnapshot from './StrategicSnapshot';
 import MrrGoalBar from './MrrGoalBar';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
-import { DollarSign, Users, ShieldCheck, TrendingUp, Activity, Calendar } from 'lucide-react';
+import { DollarSign, Users, ShieldCheck, Activity, Calendar } from 'lucide-react';
 
 interface Props {
   entries: ReturnType<typeof useDailyEntries>;
@@ -15,7 +15,7 @@ interface Props {
   tasks: ReturnType<typeof useTasks>;
 }
 
-const COLORS = ['hsl(12,76%,59%)', 'hsl(174,57%,39%)', 'hsl(43,76%,66%)', 'hsl(280,60%,55%)'];
+const COLORS = ['hsl(12,76%,59%)', 'hsl(174,57%,39%)', 'hsl(43,76%,66%)'];
 
 export default function OverviewTab({ entries, settings }: Props) {
   const { entries: allEntries } = entries;
@@ -72,17 +72,15 @@ export default function OverviewTab({ entries, settings }: Props) {
         />
         <KpiCard title="Members" value={String(latest?.members || 0)} icon={Users} tiltClass="kpi-tilt-2" accentColor="secondary" />
         <KpiCard title="Retention" value={`${Number(latest?.retention || 0)}%`} icon={ShieldCheck} tiltClass="kpi-tilt-3" accentColor="tertiary" />
-        <KpiCard title="Total Conversions" value={String(totalConversions)} icon={TrendingUp} tiltClass="kpi-tilt-4" accentColor="primary" />
-        <KpiCard title="Avg. Engagement" value={String(avgEngagement)} icon={Activity} tiltClass="kpi-tilt-5" accentColor="secondary" />
-        <KpiCard title="Days Tracked" value={String(allEntries.length)} icon={Calendar} tiltClass="kpi-tilt-6" accentColor="tertiary" />
+        <KpiCard title="Avg. Engagement" value={String(avgEngagement)} icon={Activity} tiltClass="kpi-tilt-4" accentColor="primary" />
+        <KpiCard title="Days Tracked" value={String(allEntries.length)} icon={Calendar} tiltClass="kpi-tilt-5" accentColor="secondary" />
       </div>
 
       {latest && <StrategicSnapshot entries={entries} />}
 
       {latest && <AiStrategistCard entry={latest} recentEntries={allEntries} />}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="memphis-card-coral p-5">
+      <div className="memphis-card-coral p-5">
           <h3 className="font-display font-bold text-lg mb-4">MRR Trend</h3>
           <ResponsiveContainer width="100%" height={250}>
             <LineChart data={mrrChartData}>
@@ -94,25 +92,6 @@ export default function OverviewTab({ entries, settings }: Props) {
             </LineChart>
           </ResponsiveContainer>
         </div>
-
-        <div className="memphis-card-teal p-5">
-          <h3 className="font-display font-bold text-lg mb-4">Membership Tier Mix</h3>
-          {tierMixData.length > 0 ? (
-            <ResponsiveContainer width="100%" height={250}>
-              <PieChart>
-                <Pie data={tierMixData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} innerRadius={40} label>
-                  {tierMixData.map((_, i) => (
-                    <Cell key={i} fill={COLORS[i % COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </PieChart>
-            </ResponsiveContainer>
-          ) : (
-            <p className="text-muted-foreground text-sm text-center py-16">No conversion data yet. Log tier conversions in Skool Metrics.</p>
-          )}
-        </div>
-      </div>
     </div>
   );
 }
