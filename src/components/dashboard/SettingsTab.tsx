@@ -64,8 +64,8 @@ export default function SettingsTab({ settings }: Props) {
             <label className="block text-sm font-body font-medium text-foreground mb-1">MRR Goal ($)</label>
             <input
               type="number"
-              value={mrrGoal}
-              onChange={e => { setMrrGoal(parseFloat(e.target.value) || 0); setDirty(true); }}
+              value={mrrGoal || ''}
+              onChange={e => { setMrrGoal(e.target.value === '' ? 0 : parseFloat(e.target.value)); setDirty(true); }}
               className="memphis-input w-full"
             />
           </div>
@@ -95,8 +95,8 @@ export default function SettingsTab({ settings }: Props) {
                 <span className="text-sm font-body">$</span>
                 <input
                   type="number"
-                  value={tier.price}
-                  onChange={e => updateTier(i, 'price', parseFloat(e.target.value) || 0)}
+                  value={tier.price || ''}
+                  onChange={e => updateTier(i, 'price', e.target.value === '' ? 0 : parseFloat(e.target.value))}
                   className="memphis-input w-24 text-sm"
                   placeholder="Price"
                 />
