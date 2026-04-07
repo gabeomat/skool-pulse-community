@@ -3,6 +3,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useSettings } from '@/hooks/useSettings';
 import { useDailyEntries } from '@/hooks/useDailyEntries';
 import { useTasks } from '@/hooks/useTasks';
+import { useMonthlyEntries } from '@/hooks/useMonthlyEntries';
 import OverviewTab from '@/components/dashboard/OverviewTab';
 import MetricsTab from '@/components/dashboard/MetricsTab';
 import TasksTab from '@/components/dashboard/TasksTab';
@@ -21,6 +22,7 @@ export default function Dashboard() {
   const settingsHook = useSettings();
   const entriesHook = useDailyEntries();
   const tasksHook = useTasks();
+  const monthlyHook = useMonthlyEntries();
   const [activeTab, setActiveTab] = useState('overview');
 
   const communityName = settingsHook.settings.community_name;
@@ -66,10 +68,10 @@ export default function Dashboard() {
       {/* Tab Content */}
       <main className="max-w-7xl mx-auto px-4 py-6">
         {activeTab === 'overview' && (
-          <OverviewTab entries={entriesHook} settings={settingsHook} tasks={tasksHook} />
+          <OverviewTab entries={entriesHook} settings={settingsHook} tasks={tasksHook} monthly={monthlyHook} />
         )}
         {activeTab === 'metrics' && (
-          <MetricsTab entries={entriesHook} settings={settingsHook} />
+          <MetricsTab entries={entriesHook} settings={settingsHook} monthly={monthlyHook} />
         )}
         {activeTab === 'tasks' && (
           <TasksTab tasks={tasksHook} />

@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import type { useDailyEntries } from '@/hooks/useDailyEntries';
 import type { useSettings } from '@/hooks/useSettings';
+import type { useMonthlyEntries } from '@/hooks/useMonthlyEntries';
 import KpiCard from './KpiCard';
 import { toast } from 'sonner';
 import { DollarSign, ShieldCheck, Users, TrendingUp, Eye } from 'lucide-react';
@@ -9,6 +10,7 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 interface Props {
   entries: ReturnType<typeof useDailyEntries>;
   settings: ReturnType<typeof useSettings>;
+  monthly: ReturnType<typeof useMonthlyEntries>;
 }
 
 function yesterday() {
@@ -17,8 +19,9 @@ function yesterday() {
   return d.toISOString().split('T')[0];
 }
 
-export default function MetricsTab({ entries, settings }: Props) {
+export default function MetricsTab({ entries, settings, monthly }: Props) {
   const { entries: allEntries, upsertEntry, getEntryByDate, getPreviousEntry } = entries;
+  const { entries: monthlyEntries, upsertEntry: upsertMonthly, getEntryByMonth } = monthly;
   
 
   const [date, setDate] = useState(yesterday());
@@ -164,7 +167,9 @@ export default function MetricsTab({ entries, settings }: Props) {
         </button>
       </div>
 
-      {/* KPIs */}
+      {/* Monthly Revenue Tracking */}
+      <MonthlyRevenueSection monthly={monthly} />
+
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <KpiCard title="Latest MRR" value={`$${Number(latest?.mrr || 0).toLocaleString()}`} icon={DollarSign} tiltClass="kpi-tilt-1" accentColor="primary" />
         <KpiCard title="Retention" value={`${Number(latest?.retention || 0)}%`} icon={ShieldCheck} tiltClass="kpi-tilt-2" accentColor="secondary" />
@@ -235,6 +240,137 @@ export default function MetricsTab({ entries, settings }: Props) {
           {allEntries.length === 0 && <p className="text-center text-muted-foreground text-sm py-8">No entries yet. Start logging your metrics above!</p>}
         </div>
       </div>
+    </div>
+  );
+}
+
+function MonthlyRevenueSection({ monthly }: { monthly: ReturnType<typeof useMonthlyEntries> }) {
+  const { entries: monthlyEntries, upsertEntry: upsertMonthly, getEntryByMonth } = monthly;
+
+  const currentMonth = new Date().toISOString().slice(0, 7);
+  const [selectedMonth, setSelectedMonth] = useState(currentMonth);
+  const [newMrr, setNewMrr] = useState(0);
+  const [churnRevenue, setChurnRevenue] = useState(0);
+  const [dirty, setDirty] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const monthDate = `${selectedMonth}-01`;
+
+  useEffect(() => {
+    const existing = getEntryByMonth(monthDate);
+    if (existing) {
+      setNewMrr(Number(existing.new_mrr));
+      setChurnRevenue(Number(existing.churn_revenue));
+    } else {
+      setNewMrr(0);
+      setChurnRevenue(0);
+    }
+    setDirty(false);
+  }, [selectedMonth, monthlyEntries.length]);
+
+  const churnPct = newMrr + churnRevenue > 0
+    ? ((churnRevenue / (newMrr + churnRevenue)) * 100).toFixed(1)
+    : '0.0';
+
+  const handleSave = async () => {
+    setSaving(true);
+    const result = await upsertMonthly({ month: monthDate, new_mrr: newMrr, churn_revenue: churnRevenue });
+    setSaving(false);
+    if (result?.error) {
+      toast.error('Failed to save monthly entry');
+    } else {
+      toast.success('Monthly entry saved!');
+      setDirty(false);
+    }
+  };
+
+  const formatMonth = (dateStr: string) => {
+    const d = new Date(dateStr + 'T00:00:00');
+    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+  };
+
+  return (
+    <div className="memphis-card-teal p-6">
+      <h3 className="font-display font-bold text-xl mb-4">📅 Monthly Revenue</h3>
+
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+        <div>
+          <label className="block text-xs font-body font-medium text-muted-foreground mb-1">Month</label>
+          <input
+            type="month"
+            value={selectedMonth}
+            onChange={e => setSelectedMonth(e.target.value)}
+            className="memphis-input w-full text-sm"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-body font-medium text-muted-foreground mb-1">New MRR ($)</label>
+          <input
+            type="number"
+            value={newMrr || ''}
+            onChange={e => { setNewMrr(e.target.value === '' ? 0 : parseFloat(e.target.value)); setDirty(true); }}
+            className="memphis-input w-full text-sm"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-body font-medium text-muted-foreground mb-1">Churn Revenue ($)</label>
+          <input
+            type="number"
+            value={churnRevenue || ''}
+            onChange={e => { setChurnRevenue(e.target.value === '' ? 0 : parseFloat(e.target.value)); setDirty(true); }}
+            className="memphis-input w-full text-sm"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-body font-medium text-muted-foreground mb-1">Churn %</label>
+          <div className="memphis-input w-full text-sm flex items-center bg-muted/30 cursor-default">
+            {churnPct}%
+          </div>
+        </div>
+      </div>
+
+      <button onClick={handleSave} disabled={saving || !dirty} className={`memphis-btn-primary text-sm ${!dirty ? 'opacity-50' : ''}`}>
+        {saving ? 'Saving...' : getEntryByMonth(monthDate) ? 'Update Month' : 'Save Month'}
+      </button>
+
+      {monthlyEntries.length > 0 && (
+        <div className="mt-5">
+          <h4 className="font-display font-bold text-sm mb-2">History</h4>
+          <div className="memphis-card overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs font-body">
+                <thead>
+                  <tr className="bg-muted">
+                    <th className="px-3 py-2 text-left font-semibold text-foreground">Month</th>
+                    <th className="px-3 py-2 text-left font-semibold text-foreground">New MRR</th>
+                    <th className="px-3 py-2 text-left font-semibold text-foreground">Churn Revenue</th>
+                    <th className="px-3 py-2 text-left font-semibold text-foreground">Churn %</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...monthlyEntries].reverse().map(e => {
+                    const nm = Number(e.new_mrr);
+                    const cr = Number(e.churn_revenue);
+                    const pct = nm + cr > 0 ? ((cr / (nm + cr)) * 100).toFixed(1) : '0.0';
+                    return (
+                      <tr
+                        key={e.id}
+                        className="border-t border-muted hover:bg-muted/50 cursor-pointer"
+                        onClick={() => setSelectedMonth(e.month.slice(0, 7))}
+                      >
+                        <td className="px-3 py-2">{formatMonth(e.month)}</td>
+                        <td className="px-3 py-2">${nm.toLocaleString()}</td>
+                        <td className="px-3 py-2">${cr.toLocaleString()}</td>
+                        <td className="px-3 py-2">{pct}%</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
