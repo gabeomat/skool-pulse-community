@@ -68,7 +68,7 @@ export default function Dashboard() {
       {/* Tab Content */}
       <main className="max-w-7xl mx-auto px-4 py-6">
         {activeTab === 'overview' && (
-          <OverviewTab entries={entriesHook} settings={settingsHook} tasks={tasksHook} />
+          <OverviewTab entries={entriesHook} settings={settingsHook} tasks={tasksHook} monthly={monthlyHook} />
         )}
         {activeTab === 'metrics' && (
           <MetricsTab entries={entriesHook} settings={settingsHook} monthly={monthlyHook} />

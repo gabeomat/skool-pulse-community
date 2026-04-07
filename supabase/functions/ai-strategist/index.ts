@@ -18,7 +18,11 @@ serve(async (req) => {
       ? `\n\nCommunity background (provided by the owner):\n${communityContext}\n\nUse this context to tailor your advice to their specific niche, audience, and goals.`
       : '';
 
-    const systemPrompt = `You are a strategic advisor for Skool community owners. Given the daily metrics and recent trends, provide actionable insights.${contextBlock}
+    const churnInfo = data.churn_pct != null
+      ? `\n\nLatest monthly churn rate: ${data.churn_pct.toFixed(1)}%. Monthly revenue data is also included — use it to assess revenue health and churn trends.`
+      : '';
+
+    const systemPrompt = `You are a strategic advisor for Skool community owners. Given the daily metrics and recent trends, provide actionable insights.${contextBlock}${churnInfo}
 
 Return a JSON object with exactly these 4 keys:
 - "main_insight": A 2-3 sentence strategic observation about the community's current state
