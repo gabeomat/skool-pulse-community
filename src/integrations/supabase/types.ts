@@ -148,6 +148,7 @@ export type Database = {
       }
       user_settings: {
         Row: {
+          community_context: string
           community_name: string
           created_at: string
           id: string
@@ -157,6 +158,7 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          community_context?: string
           community_name?: string
           created_at?: string
           id?: string
@@ -166,6 +168,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          community_context?: string
           community_name?: string
           created_at?: string
           id?: string

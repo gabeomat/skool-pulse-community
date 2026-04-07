@@ -13,7 +13,12 @@ serve(async (req) => {
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
 
-    const systemPrompt = `You are a strategic advisor for Skool community owners. Given the daily metrics and recent trends, provide actionable insights.
+    const communityContext = data.community_context || '';
+    const contextBlock = communityContext
+      ? `\n\nCommunity background (provided by the owner):\n${communityContext}\n\nUse this context to tailor your advice to their specific niche, audience, and goals.`
+      : '';
+
+    const systemPrompt = `You are a strategic advisor for Skool community owners. Given the daily metrics and recent trends, provide actionable insights.${contextBlock}
 
 Return a JSON object with exactly these 4 keys:
 - "main_insight": A 2-3 sentence strategic observation about the community's current state
