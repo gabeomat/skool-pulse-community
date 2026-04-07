@@ -79,6 +79,8 @@ export default function OverviewTab({ entries, settings }: Props) {
 
       {latest && <StrategicSnapshot entries={entries} />}
 
+      {latest && <AiStrategistCard entry={latest} recentEntries={allEntries} />}
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="memphis-card-coral p-5">
           <h3 className="font-display font-bold text-lg mb-4">MRR Trend</h3>
