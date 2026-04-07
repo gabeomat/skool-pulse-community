@@ -46,12 +46,11 @@ export function useSettings() {
 
   const updateSettings = async (updates: Partial<UserSettings>) => {
     if (!user) return;
-    const dbUpdates: Record<string, unknown> = {};
-    if (updates.community_name !== undefined) dbUpdates.community_name = updates.community_name;
-    if (updates.mrr_goal !== undefined) dbUpdates.mrr_goal = updates.mrr_goal;
-    if (updates.membership_tiers !== undefined) dbUpdates.membership_tiers = JSON.parse(JSON.stringify(updates.membership_tiers));
-
-    await supabase.from('user_settings').update(dbUpdates).eq('user_id', user.id);
+    await supabase.from('user_settings').update({
+      community_name: updates.community_name ?? settings.community_name,
+      mrr_goal: updates.mrr_goal ?? settings.mrr_goal,
+      membership_tiers: JSON.parse(JSON.stringify(updates.membership_tiers ?? settings.membership_tiers)),
+    }).eq('user_id', user.id);
     setSettings(prev => ({ ...prev, ...updates }));
   };
 
