@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import type { useDailyEntries } from '@/hooks/useDailyEntries';
 import type { useSettings } from '@/hooks/useSettings';
+import type { useMonthlyEntries } from '@/hooks/useMonthlyEntries';
 import KpiCard from './KpiCard';
 import { toast } from 'sonner';
 import { DollarSign, ShieldCheck, Users, TrendingUp, Eye } from 'lucide-react';
@@ -9,6 +10,7 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 interface Props {
   entries: ReturnType<typeof useDailyEntries>;
   settings: ReturnType<typeof useSettings>;
+  monthly: ReturnType<typeof useMonthlyEntries>;
 }
 
 function yesterday() {
@@ -17,8 +19,9 @@ function yesterday() {
   return d.toISOString().split('T')[0];
 }
 
-export default function MetricsTab({ entries, settings }: Props) {
+export default function MetricsTab({ entries, settings, monthly }: Props) {
   const { entries: allEntries, upsertEntry, getEntryByDate, getPreviousEntry } = entries;
+  const { entries: monthlyEntries, upsertEntry: upsertMonthly, getEntryByMonth } = monthly;
   
 
   const [date, setDate] = useState(yesterday());
