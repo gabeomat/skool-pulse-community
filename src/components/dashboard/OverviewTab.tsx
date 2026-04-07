@@ -3,6 +3,7 @@ import type { useDailyEntries } from '@/hooks/useDailyEntries';
 import type { useSettings } from '@/hooks/useSettings';
 import type { useTasks } from '@/hooks/useTasks';
 import KpiCard from './KpiCard';
+import AiStrategistCard from './AiStrategistCard';
 import StrategicSnapshot from './StrategicSnapshot';
 import MrrGoalBar from './MrrGoalBar';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
