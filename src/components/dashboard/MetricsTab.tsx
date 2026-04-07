@@ -167,7 +167,9 @@ export default function MetricsTab({ entries, settings, monthly }: Props) {
         </button>
       </div>
 
-      {/* KPIs */}
+      {/* Monthly Revenue Tracking */}
+      <MonthlyRevenueSection monthly={monthly} />
+
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <KpiCard title="Latest MRR" value={`$${Number(latest?.mrr || 0).toLocaleString()}`} icon={DollarSign} tiltClass="kpi-tilt-1" accentColor="primary" />
         <KpiCard title="Retention" value={`${Number(latest?.retention || 0)}%`} icon={ShieldCheck} tiltClass="kpi-tilt-2" accentColor="secondary" />
