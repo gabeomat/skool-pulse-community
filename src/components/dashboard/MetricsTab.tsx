@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import type { useDailyEntries } from '@/hooks/useDailyEntries';
 import type { useSettings } from '@/hooks/useSettings';
-import type { MembershipTier } from '@/hooks/useSettings';
 import KpiCard from './KpiCard';
 import { toast } from 'sonner';
 import { DollarSign, ShieldCheck, Users, TrendingUp, Eye } from 'lucide-react';
@@ -20,7 +19,7 @@ function yesterday() {
 
 export default function MetricsTab({ entries, settings }: Props) {
   const { entries: allEntries, upsertEntry, getEntryByDate, getPreviousEntry } = entries;
-  const tiers = settings.settings.membership_tiers as MembershipTier[];
+  
 
   const [date, setDate] = useState(yesterday());
   const [form, setForm] = useState({
@@ -28,7 +27,6 @@ export default function MetricsTab({ entries, settings }: Props) {
     profile_activity: 0, group_activity: 0, one_thing: '',
     biggest_win: '', biggest_bottleneck: '', real_priority: '',
   });
-  const [tierConversions, setTierConversions] = useState<Array<{ label: string; count: number }>>([]);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
 
@@ -42,9 +40,6 @@ export default function MetricsTab({ entries, settings }: Props) {
         one_thing: existing.one_thing, biggest_win: existing.biggest_win,
         biggest_bottleneck: existing.biggest_bottleneck, real_priority: existing.real_priority,
       });
-      setTierConversions(
-        (existing.tier_conversions as Array<{ label: string; count: number }>) || tiers.map(t => ({ label: t.label, count: 0 }))
-      );
     } else {
       const prev = getPreviousEntry(date);
       if (prev) {
@@ -57,7 +52,6 @@ export default function MetricsTab({ entries, settings }: Props) {
       } else {
         setForm({ mrr: 0, retention: 0, members: 0, traffic: 0, discovery: 0, profile_activity: 0, group_activity: 0, one_thing: '', biggest_win: '', biggest_bottleneck: '', real_priority: '' });
       }
-      setTierConversions(tiers.map(t => ({ label: t.label, count: 0 })));
     }
     setDirty(false);
   }, [date, allEntries.length]);
@@ -72,7 +66,6 @@ export default function MetricsTab({ entries, settings }: Props) {
     const result = await upsertEntry({
       date,
       ...form,
-      tier_conversions: JSON.parse(JSON.stringify(tierConversions)),
     });
     setSaving(false);
     if (result?.error) {
@@ -165,29 +158,6 @@ export default function MetricsTab({ entries, settings }: Props) {
           </div>
         </div>
 
-        {/* Tier Conversions */}
-        {tiers.length > 0 && (
-          <div className="mb-4">
-            <label className="block text-xs font-body font-medium text-muted-foreground mb-2">📊 Log Conversions</label>
-            <div className="flex flex-wrap gap-3">
-              {tierConversions.map((tc, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <span className="text-xs font-body font-medium">{tc.label}</span>
-                  <input
-                    type="number" min={0} value={tc.count}
-                    onChange={e => {
-                      const updated = [...tierConversions];
-                      updated[i] = { ...updated[i], count: parseInt(e.target.value) || 0 };
-                      setTierConversions(updated);
-                      setDirty(true);
-                    }}
-                    className="memphis-input w-16 text-sm text-center"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
 
         <button onClick={handleSave} disabled={saving} className="memphis-btn-primary">
           {saving ? 'Saving...' : getEntryByDate(date) ? 'Update Entry' : 'Save Entry'}
