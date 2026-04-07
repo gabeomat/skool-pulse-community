@@ -95,7 +95,7 @@ export default function SettingsTab({ settings }: Props) {
                 <span className="text-sm font-body">$</span>
                 <input
                   type="number"
-                  value={tier.price || ''}
+                  value={tier.price}
                   onChange={e => updateTier(i, 'price', e.target.value === '' ? 0 : parseFloat(e.target.value))}
                   className="memphis-input w-24 text-sm"
                   placeholder="Price"
