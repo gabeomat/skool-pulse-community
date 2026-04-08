@@ -157,10 +157,14 @@ export function reconstructHistory(
     // Active members this month: joined before month-end
     const activeThisMonth = activeMembers.filter(m => m.joinedDate < monthEnd);
 
-    // Churned members still active this month: joined before month-end AND churn date after month start
-    const churnedStillActive = churnedWithDate.filter(
-      m => m.joinedDate < monthEnd && m.churnDate > current
-    );
+    // For the current month, churned members are definitively gone — don't count them.
+    // For historical months, estimate when they were still active using churn date.
+    const isCurrentMonth = current.getTime() === endMonth.getTime();
+    const churnedStillActive = isCurrentMonth
+      ? []
+      : churnedWithDate.filter(
+          m => m.joinedDate < monthEnd && m.churnDate > current
+        );
 
     const totalActive = activeThisMonth.length + churnedStillActive.length;
     const mrr = [...activeThisMonth, ...churnedStillActive].reduce((sum, m) => sum + m.monthlyPrice, 0);
