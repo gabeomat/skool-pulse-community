@@ -5,6 +5,7 @@ import type { useTasks } from '@/hooks/useTasks';
 import type { useMonthlyEntries } from '@/hooks/useMonthlyEntries';
 import KpiCard from './KpiCard';
 import AiStrategistCard from './AiStrategistCard';
+import AiAnalystCard from './AiAnalystCard';
 import StrategicSnapshot from './StrategicSnapshot';
 import MrrGoalBar from './MrrGoalBar';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
@@ -19,7 +20,7 @@ interface Props {
 
 
 
-export default function OverviewTab({ entries, settings, monthly }: Props) {
+export default function OverviewTab({ entries, settings, tasks, monthly }: Props) {
   const { entries: allEntries } = entries;
   const latest = allEntries.length > 0 ? allEntries[allEntries.length - 1] : null;
   const first = allEntries.length > 0 ? allEntries[0] : null;
@@ -61,6 +62,8 @@ export default function OverviewTab({ entries, settings, monthly }: Props) {
       {latest && <StrategicSnapshot entries={entries} />}
 
       {latest && <AiStrategistCard entry={latest} recentEntries={allEntries} communityContext={settings.settings.community_context} latestChurnPct={monthly.getLatestChurnPct()} monthlyEntries={monthly.entries} />}
+
+      {latest && <AiAnalystCard recentEntries={allEntries} communityContext={settings.settings.community_context} latestChurnPct={monthly.getLatestChurnPct()} monthlyEntries={monthly.entries} getTaskHistory={tasks.getTaskHistory} />}
 
       <div className="memphis-card-coral p-5">
           <h3 className="font-display font-bold text-lg mb-4">MRR Trend</h3>
