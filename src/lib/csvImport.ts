@@ -122,7 +122,13 @@ export function reconstructHistory(
 ): ImportSummary {
   // Estimate churn date for churned members
   const churnedWithDate = churnedMembers.map(m => {
-    const monthsActive = m.originalPrice > 0 ? m.ltv / m.originalPrice : 0;
+    let monthsActive = 0;
+    if (m.originalPrice > 0) {
+      // For annual members, each billing period = 12 months
+      // LTV / originalPrice = number of billing periods
+      const periods = m.ltv / m.originalPrice;
+      monthsActive = m.interval === 'year' ? periods * 12 : periods;
+    }
     const churnDate = addMonths(m.joinedDate, monthsActive);
     return { ...m, churnDate };
   });
