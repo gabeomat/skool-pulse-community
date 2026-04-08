@@ -3,7 +3,7 @@ interface ParsedMember {
   joinedDate: Date;
   monthlyPrice: number;
   originalPrice: number;
-  interval: 'month' | 'year';
+  interval: 'month' | 'year' | 'free';
   ltv: number;
 }
 
@@ -65,11 +65,11 @@ export function parseSkoolCSV(csvText: string): ParsedMember[] {
     if (!joinedDate) continue;
 
     const originalPrice = parseCurrency(cols[colIdx.price]);
-    if (originalPrice <= 0) continue; // skip free/founding members
 
     const intervalRaw = colIdx.interval !== -1 ? (cols[colIdx.interval] || '').trim().toLowerCase() : 'month';
-    const interval: 'month' | 'year' = intervalRaw.startsWith('year') ? 'year' : 'month';
-    const monthlyPrice = interval === 'year' ? originalPrice / 12 : originalPrice;
+    const isFree = originalPrice <= 0;
+    const interval: 'month' | 'year' | 'free' = isFree ? 'free' : intervalRaw.startsWith('year') ? 'year' : 'month';
+    const monthlyPrice = isFree ? 0 : interval === 'year' ? originalPrice / 12 : originalPrice;
     const ltv = colIdx.ltv !== -1 ? parseCurrency(cols[colIdx.ltv]) : 0;
 
     members.push({ joinedDate, monthlyPrice, originalPrice, interval, ltv });
@@ -122,7 +122,13 @@ export function reconstructHistory(
 ): ImportSummary {
   // Estimate churn date for churned members
   const churnedWithDate = churnedMembers.map(m => {
-    const monthsActive = m.originalPrice > 0 ? m.ltv / m.originalPrice : 0;
+    let monthsActive = 0;
+    if (m.originalPrice > 0) {
+      // For annual members, each billing period = 12 months
+      // LTV / originalPrice = number of billing periods
+      const periods = m.ltv / m.originalPrice;
+      monthsActive = m.interval === 'year' ? periods * 12 : periods;
+    }
     const churnDate = addMonths(m.joinedDate, monthsActive);
     return { ...m, churnDate };
   });
