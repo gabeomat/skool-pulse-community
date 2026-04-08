@@ -77,7 +77,7 @@ export default function Dashboard() {
           <TasksTab tasks={tasksHook} />
         )}
         {activeTab === 'settings' && (
-          <SettingsTab settings={settingsHook} />
+          <SettingsTab settings={settingsHook} entries={entriesHook} monthly={monthlyHook} />
         )}
       </main>
     </div>
