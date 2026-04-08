@@ -3,7 +3,7 @@ interface ParsedMember {
   joinedDate: Date;
   monthlyPrice: number;
   originalPrice: number;
-  interval: 'month' | 'year';
+  interval: 'month' | 'year' | 'free';
   ltv: number;
 }
 
