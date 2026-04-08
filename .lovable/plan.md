@@ -1,52 +1,24 @@
 
 
-# CSV Import — Generic Implementation Plan
+# Fix CSV Import: Member Count & MRR Discrepancy
 
-## Approach
+## Root Cause
 
-The import logic will be fully generic — it parses based on the **standard Skool CSV column headers**, not your specific data. Your CSVs were only used to understand the format. Any Skool community owner exporting their members will get the same column structure.
+Two bugs in `reconstructHistory()` in `src/lib/csvImport.ts`:
 
-## Key columns used (by header name, not position)
+**Bug 1 — Churned members counted as still active in the current month.** The churn date is *estimated* using `JoinedDate + (LTV / Price)`. If that estimate lands in the future, the churned member gets counted in the current month — even though they're definitively churned (they're in the churned CSV). This inflates both member count and MRR.
 
-| Header | Purpose |
-|---|---|
-| `JoinedDate` | When member joined |
-| `Price` | Membership price (dollar sign stripped) |
-| `Recurring Interval` | `"month"` or `"year"` — yearly converted to monthly equivalent |
-| `LTV` | Lifetime value — used to estimate churn date for churned members |
+**Bug 2 — Free churned members miscounted.** Free churned members have `originalPrice = 0`, so `monthsActive = 0`, making `churnDate = joinedDate`. They vanish from history almost immediately. While they don't affect MRR, they could affect member counts in edge cases.
 
-All other columns (`FirstName`, `LastName`, `Email`, `Invited By`, `Question1-3`, `Answer1-3`, `Tier`) are ignored by the import logic. No member PII is stored in the database — only aggregated monthly metrics.
+Together, these explain the +2 members (170 vs 168) and +$65 MRR ($3,037 vs $2,972) — a few churned members with overestimated churn dates are being included in the current month.
 
-## Implementation Details
+## Fix
 
-### 1. CSV Parser (`src/lib/csvImport.ts`)
-- Finds columns by **header name** (case-insensitive, trimmed) — works regardless of column order or extra columns
-- Strips `$` and commas from Price/LTV fields
-- Handles missing/empty values gracefully (skip rows with no price)
-- Normalizes `Recurring Interval` to lowercase for comparison
+**One change in `src/lib/csvImport.ts` → `reconstructHistory()`:**
 
-### 2. History Reconstruction (same file)
-- Groups members into monthly buckets based on `JoinedDate`
-- For churned members: estimates churn month as `JoinedDate + (LTV / Price)` months
-- Calculates per-month: **active members**, **MRR**, **New MRR**, **Churn Revenue**
-- No hardcoded tier names, prices, or date ranges — everything derived from the data
+For the **current month** (the last month in the loop), never count churned members as active. They are in the churned CSV, meaning they've already left. The estimated churn date should only be used for **historical months** to approximate when they were still around.
 
-### 3. Settings UI (`SettingsTab.tsx`)
-- New "Import Skool Data" card with two file inputs:
-  - "Active Members CSV"
-  - "Churned Members CSV"
-- Shows a preview summary after parsing (member counts, date range detected)
-- "Import" button upserts aggregated data into `monthly_entries` and `daily_entries`
-- Option to re-import (overwrites existing data for those months)
+Specifically, add a check: if the month being calculated is the current month (i.e., `current.getTime() === endMonth.getTime()`), skip churned members entirely from the active count and MRR. For historical months, keep the existing estimation logic.
 
-### 4. Data Storage
-- Only **aggregated numbers** are written to the database — no member names, emails, or personal data
-- Uses existing `monthly_entries` table (new_mrr, churn_revenue per month)
-- Uses existing `daily_entries` table (mrr, members snapshot on 1st of each month)
-- No database migrations needed
-
-### 5. Privacy by Design
-- CSV parsing happens entirely **client-side** — raw CSV data never leaves the browser
-- No new tables for individual member records
-- The app stores only: member count, MRR, new MRR, churn revenue per month
+This is a one-file, ~5-line change.
 
