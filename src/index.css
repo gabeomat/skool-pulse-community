@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 72 40% 88%;
+    --background: 193 59% 89%;
     --foreground: 0 0% 8%;
 
     --card: 0 0% 100%;
@@ -13,7 +13,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 8%;
 
-    --primary: 72 74% 52%;
+    --primary: 193 59% 70%;
     --primary-foreground: 0 0% 8%;
 
     --secondary: 0 0% 8%;
@@ -22,10 +22,10 @@
     --tertiary: 30 90% 55%;
     --tertiary-foreground: 0 0% 100%;
 
-    --muted: 72 20% 90%;
+    --muted: 193 30% 92%;
     --muted-foreground: 0 0% 30%;
 
-    --accent: 160 50% 30%;
+    --accent: 193 50% 35%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 50%;
@@ -33,7 +33,7 @@
 
     --border: 0 0% 8%;
     --input: 0 0% 8%;
-    --ring: 72 74% 52%;
+    --ring: 193 59% 70%;
 
     --radius: 1rem;
 
@@ -43,19 +43,19 @@
     --font-display: 'Fredoka', sans-serif;
     --font-body: 'Space Grotesk', sans-serif;
 
-    --chart-lime: 72 74% 52%;
-    --chart-emerald: 160 50% 30%;
+    --chart-lime: 193 59% 70%;
+    --chart-emerald: 193 50% 35%;
     --chart-amber: 30 90% 55%;
     --chart-rose: 350 70% 50%;
 
-    --sidebar-background: 72 40% 88%;
+    --sidebar-background: 193 59% 89%;
     --sidebar-foreground: 0 0% 8%;
-    --sidebar-primary: 72 74% 52%;
+    --sidebar-primary: 193 59% 70%;
     --sidebar-primary-foreground: 0 0% 8%;
     --sidebar-accent: 0 0% 8%;
     --sidebar-accent-foreground: 0 0% 100%;
     --sidebar-border: 0 0% 8%;
-    --sidebar-ring: 72 74% 52%;
+    --sidebar-ring: 193 59% 70%;
   }
 }
 
