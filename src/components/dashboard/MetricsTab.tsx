@@ -352,12 +352,8 @@ function AcquisitionSection({ acquisitions, settings, monthlyRevenue }: { acquis
         {saving ? 'Saving...' : 'Log Acquisition'}
       </button>
 
-      {/* Breakdown summary */}
-      <div className="mt-4 grid grid-cols-3 gap-3 text-sm font-body">
-        <div className="bg-card p-3 rounded-lg border-2 border-foreground">
-          <div className="text-muted-foreground text-xs">Total New</div>
-          <div className="font-bold">{breakdown.totalMembers}</div>
-        </div>
+      {/* Monthly revenue inputs */}
+      <div className="mt-4 grid grid-cols-2 gap-3 text-sm font-body">
         <MonthlyRevenueInput label="Monthly New MRR ($)" field="new_mrr" monthlyRevenue={monthlyRevenue} />
         <MonthlyRevenueInput label="Monthly Churn Revenue ($)" field="churn_revenue" monthlyRevenue={monthlyRevenue} />
       </div>
