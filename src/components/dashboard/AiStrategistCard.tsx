@@ -100,10 +100,10 @@ export default function AiStrategistCard({ entry, recentEntries, communityContex
   };
 
   return (
-    <div className="memphis-card p-5 border-t-4 border-t-primary">
+    <div className="memphis-card p-5 border-t-4 border-t-accent">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <Sparkles size={18} className="text-primary" />
+          <Sparkles size={18} className="text-accent" />
           <h3 className="font-display font-bold text-lg">AI Strategist</h3>
         </div>
         <button onClick={generate} disabled={loading} className="memphis-btn-primary text-xs">
@@ -113,23 +113,23 @@ export default function AiStrategistCard({ entry, recentEntries, communityContex
 
       {insight ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="bg-secondary/5 rounded-xl p-3 border border-secondary/20">
+          <div className="bg-accent/10 rounded-xl p-3 border border-accent/30">
             <div className="flex items-center gap-1.5 mb-1">
-              <Sparkles size={13} className="text-secondary" />
+              <Sparkles size={13} className="text-accent" />
               <span className="text-xs font-display font-bold">Main Insight</span>
             </div>
             <p className="text-xs font-body text-foreground">{insight.main_insight}</p>
           </div>
-          <div className="bg-destructive/5 rounded-xl p-3 border border-destructive/20">
+          <div className="bg-destructive/10 rounded-xl p-3 border border-destructive/30">
             <div className="flex items-center gap-1.5 mb-1">
               <AlertTriangle size={13} className="text-destructive" />
               <span className="text-xs font-display font-bold">Biggest Risk</span>
             </div>
             <p className="text-xs font-body text-foreground">{insight.biggest_risk}</p>
           </div>
-          <div className="bg-primary/5 rounded-xl p-3 border border-primary/20">
+          <div className="bg-tertiary/10 rounded-xl p-3 border border-tertiary/30">
             <div className="flex items-center gap-1.5 mb-1">
-              <ArrowRight size={13} className="text-primary" />
+              <ArrowRight size={13} className="text-tertiary" />
               <span className="text-xs font-display font-bold">Best Next Move</span>
             </div>
             <p className="text-xs font-body text-foreground">{insight.best_next_move}</p>
