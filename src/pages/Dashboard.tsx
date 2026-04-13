@@ -24,6 +24,7 @@ export default function Dashboard() {
   const entriesHook = useDailyEntries();
   const tasksHook = useTasks();
   const acquisitionsHook = useAcquisitions();
+  const monthlyRevenueHook = useMonthlyRevenue();
   const [activeTab, setActiveTab] = useState('overview');
 
   const communityName = settingsHook.settings.community_name;
