@@ -10,8 +10,7 @@ interface Props {
 const CATEGORIES = [
   { id: 'daily_ops', label: 'Daily Ops', icon: Settings, color: 'primary' },
   { id: 'content_visibility', label: 'Content & Visibility', icon: Pencil, color: 'secondary' },
-  { id: 'growth_moves', label: 'Growth Moves', icon: Rocket, color: 'tertiary' },
-  { id: 'product_value', label: 'Product & Value', icon: Hammer, color: 'primary' },
+  { id: 'product_value', label: 'Product & Value', icon: Hammer, color: 'tertiary' },
 ] as const;
 
 function formatDate(dateStr: string) {
