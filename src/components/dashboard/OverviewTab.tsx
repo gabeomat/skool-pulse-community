@@ -5,7 +5,7 @@ import type { useTasks } from '@/hooks/useTasks';
 import type { useMonthlyEntries } from '@/hooks/useMonthlyEntries';
 import KpiCard from './KpiCard';
 import AiStrategistCard from './AiStrategistCard';
-import AiAnalystCard from './AiAnalystCard';
+
 import StrategicSnapshot from './StrategicSnapshot';
 import MrrGoalBar from './MrrGoalBar';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
