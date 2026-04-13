@@ -140,6 +140,36 @@ export type Database = {
         }
         Relationships: []
       }
+      monthly_revenue: {
+        Row: {
+          churn_revenue: number
+          created_at: string
+          id: string
+          month: string
+          new_mrr: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          churn_revenue?: number
+          created_at?: string
+          id?: string
+          month: string
+          new_mrr?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          churn_revenue?: number
+          created_at?: string
+          id?: string
+          month?: string
+          new_mrr?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       tasks: {
         Row: {
           category: string
