@@ -4,6 +4,7 @@ import { useSettings } from '@/hooks/useSettings';
 import { useDailyEntries } from '@/hooks/useDailyEntries';
 import { useTasks } from '@/hooks/useTasks';
 import { useAcquisitions } from '@/hooks/useAcquisitions';
+import { useMonthlyRevenue } from '@/hooks/useMonthlyRevenue';
 import OverviewTab from '@/components/dashboard/OverviewTab';
 import MetricsTab from '@/components/dashboard/MetricsTab';
 import TasksTab from '@/components/dashboard/TasksTab';
