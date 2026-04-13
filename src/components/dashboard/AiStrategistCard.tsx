@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import type { DailyEntry } from '@/hooks/useDailyEntries';
-import type { MonthlyEntry } from '@/hooks/useMonthlyEntries';
+import type { AcquisitionBreakdown } from '@/hooks/useAcquisitions';
 import { Sparkles, AlertTriangle, ArrowRight, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -17,11 +17,10 @@ interface Props {
   entry: DailyEntry;
   recentEntries: DailyEntry[];
   communityContext?: string;
-  latestChurnPct?: number | null;
-  monthlyEntries?: MonthlyEntry[];
+  acquisitionBreakdown?: AcquisitionBreakdown;
 }
 
-export default function AiStrategistCard({ entry, recentEntries, communityContext, latestChurnPct, monthlyEntries }: Props) {
+export default function AiStrategistCard({ entry, recentEntries, communityContext, acquisitionBreakdown }: Props) {
   const { user } = useAuth();
   const [insight, setInsight] = useState<InsightData | null>(null);
   const [loading, setLoading] = useState(false);
@@ -54,16 +53,11 @@ export default function AiStrategistCard({ entry, recentEntries, communityContex
         profile_activity: e.profile_activity, group_activity: e.group_activity,
       }));
 
-      const recentMonthly = (monthlyEntries || []).slice(-3).map(m => ({
-        month: m.month, new_mrr: m.new_mrr, churn_revenue: m.churn_revenue,
-      }));
-
       const { data, error } = await supabase.functions.invoke('ai-strategist', {
         body: {
           data: {
             community_context: communityContext || '',
-            churn_pct: latestChurnPct ?? null,
-            monthly_revenue: recentMonthly,
+            acquisition_breakdown: acquisitionBreakdown || null,
             today: {
               date: entry.date, mrr: entry.mrr, retention: entry.retention,
               members: entry.members, traffic: entry.traffic, discovery: entry.discovery,

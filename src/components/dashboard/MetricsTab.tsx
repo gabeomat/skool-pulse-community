@@ -1,16 +1,16 @@
 import { useState, useEffect, useMemo } from 'react';
 import type { useDailyEntries } from '@/hooks/useDailyEntries';
 import type { useSettings } from '@/hooks/useSettings';
-import type { useMonthlyEntries } from '@/hooks/useMonthlyEntries';
+import type { useAcquisitions } from '@/hooks/useAcquisitions';
 import KpiCard from './KpiCard';
 import { toast } from 'sonner';
-import { DollarSign, ShieldCheck, Users, TrendingUp, Eye } from 'lucide-react';
+import { DollarSign, ShieldCheck, Users, TrendingUp, Eye, Trash2, UserPlus } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend } from 'recharts';
 
 interface Props {
   entries: ReturnType<typeof useDailyEntries>;
   settings: ReturnType<typeof useSettings>;
-  monthly: ReturnType<typeof useMonthlyEntries>;
+  acquisitions: ReturnType<typeof useAcquisitions>;
 }
 
 function yesterday() {
@@ -19,10 +19,9 @@ function yesterday() {
   return d.toISOString().split('T')[0];
 }
 
-export default function MetricsTab({ entries, settings, monthly }: Props) {
+export default function MetricsTab({ entries, settings, acquisitions }: Props) {
   const { entries: allEntries, upsertEntry, getEntryByDate, getPreviousEntry } = entries;
-  const { entries: monthlyEntries, upsertEntry: upsertMonthly, getEntryByMonth } = monthly;
-  
+  const { breakdown } = acquisitions;
 
   const [date, setDate] = useState(yesterday());
   const [form, setForm] = useState({
@@ -66,10 +65,7 @@ export default function MetricsTab({ entries, settings, monthly }: Props) {
 
   const handleSave = async () => {
     setSaving(true);
-    const result = await upsertEntry({
-      date,
-      ...form,
-    });
+    const result = await upsertEntry({ date, ...form });
     setSaving(false);
     if (result?.error) {
       toast.error('Failed to save entry');
@@ -103,7 +99,7 @@ export default function MetricsTab({ entries, settings, monthly }: Props) {
 
   return (
     <div className="space-y-6">
-      {/* Entry Form */}
+      {/* Daily Entry Form */}
       <div className="memphis-card-coral p-6">
         <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
           <h3 className="font-display font-bold text-xl">Daily Entry</h3>
@@ -147,7 +143,6 @@ export default function MetricsTab({ entries, settings, monthly }: Props) {
           />
         </div>
 
-        {/* CEO Notes */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
           <div>
             <label className="block text-xs font-body font-medium text-muted-foreground mb-1">🏆 Biggest Win</label>
@@ -163,14 +158,13 @@ export default function MetricsTab({ entries, settings, monthly }: Props) {
           </div>
         </div>
 
-
         <button onClick={handleSave} disabled={saving} className="memphis-btn-primary">
           {saving ? 'Saving...' : getEntryByDate(date) ? 'Update Entry' : 'Save Entry'}
         </button>
       </div>
 
-      {/* Monthly Revenue Tracking */}
-      <MonthlyRevenueSection monthly={monthly} />
+      {/* Acquisition Logging */}
+      <AcquisitionSection acquisitions={acquisitions} settings={settings} />
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <KpiCard title="Latest MRR" value={`$${Number(latest?.mrr || 0).toLocaleString()}`} icon={DollarSign} tiltClass="kpi-tilt-1" accentColor="primary" />
@@ -246,127 +240,169 @@ export default function MetricsTab({ entries, settings, monthly }: Props) {
   );
 }
 
-function MonthlyRevenueSection({ monthly }: { monthly: ReturnType<typeof useMonthlyEntries> }) {
-  const { entries: monthlyEntries, upsertEntry: upsertMonthly, getEntryByMonth } = monthly;
+function AcquisitionSection({ acquisitions, settings }: { acquisitions: ReturnType<typeof useAcquisitions>; settings: ReturnType<typeof useSettings> }) {
+  const { acquisitions: allAcqs, addAcquisition, deleteAcquisition, breakdown } = acquisitions;
+  const tiers = (settings.settings as any).membership_tiers as Array<{ label: string; price: number }> | undefined;
 
-  const currentMonth = new Date().toISOString().slice(0, 7);
-  const [selectedMonth, setSelectedMonth] = useState(currentMonth);
-  const [newMrr, setNewMrr] = useState(0);
-  const [churnRevenue, setChurnRevenue] = useState(0);
-  const [dirty, setDirty] = useState(false);
+  const today = new Date().toISOString().split('T')[0];
+  const [acqDate, setAcqDate] = useState(today);
+  const [acqCount, setAcqCount] = useState(1);
+  const [acqPrice, setAcqPrice] = useState(0);
+  const [acqInterval, setAcqInterval] = useState('month');
+  const [acqNote, setAcqNote] = useState('');
   const [saving, setSaving] = useState(false);
 
-  const monthDate = `${selectedMonth}-01`;
-
-  useEffect(() => {
-    const existing = getEntryByMonth(monthDate);
-    if (existing) {
-      setNewMrr(Number(existing.new_mrr));
-      setChurnRevenue(Number(existing.churn_revenue));
-    } else {
-      setNewMrr(0);
-      setChurnRevenue(0);
-    }
-    setDirty(false);
-  }, [selectedMonth, monthlyEntries.length]);
-
-  const churnPct = newMrr + churnRevenue > 0
-    ? ((churnRevenue / (newMrr + churnRevenue)) * 100).toFixed(1)
-    : '0.0';
-
-  const handleSave = async () => {
+  const handleAdd = async () => {
     setSaving(true);
-    const result = await upsertMonthly({ month: monthDate, new_mrr: newMrr, churn_revenue: churnRevenue });
+    const result = await addAcquisition({
+      date: acqDate,
+      count: acqCount,
+      tier_price: acqPrice,
+      interval: acqInterval,
+      note: acqNote,
+    });
     setSaving(false);
     if (result?.error) {
-      toast.error('Failed to save monthly entry');
+      toast.error('Failed to add acquisition');
     } else {
-      toast.success('Monthly entry saved!');
-      setDirty(false);
+      toast.success('Acquisition logged!');
+      setAcqCount(1);
+      setAcqPrice(0);
+      setAcqNote('');
     }
   };
 
-  const formatMonth = (dateStr: string) => {
-    const d = new Date(dateStr + 'T00:00:00');
-    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+  const handleDelete = async (id: string) => {
+    const result = await deleteAcquisition(id);
+    if (result?.error) {
+      toast.error('Failed to delete');
+    } else {
+      toast.success('Deleted');
+    }
+  };
+
+  const selectTier = (price: number, label: string) => {
+    setAcqPrice(price);
+    setAcqNote(label);
+    if (price === 0) setAcqInterval('free');
   };
 
   return (
     <div className="memphis-card-teal p-6">
-      <h3 className="font-display font-bold text-xl mb-4">📅 Monthly Revenue</h3>
+      <div className="flex items-center gap-2 mb-4">
+        <UserPlus size={20} />
+        <h3 className="font-display font-bold text-xl">Log New Members</h3>
+      </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+      {/* Quick tier buttons */}
+      {tiers && tiers.length > 0 && (
+        <div className="flex flex-wrap gap-2 mb-4">
+          <span className="text-xs font-body text-muted-foreground self-center">Quick select:</span>
+          {tiers.map((t, i) => (
+            <button
+              key={i}
+              onClick={() => selectTier(t.price, t.label)}
+              className={`text-xs px-3 py-1.5 rounded-lg border-2 border-foreground font-display font-semibold transition-colors ${
+                acqPrice === t.price && acqNote === t.label ? 'bg-primary text-primary-foreground' : 'bg-card hover:bg-muted'
+              }`}
+            >
+              {t.label} (${t.price})
+            </button>
+          ))}
+          <button
+            onClick={() => selectTier(0, 'Free')}
+            className={`text-xs px-3 py-1.5 rounded-lg border-2 border-foreground font-display font-semibold transition-colors ${
+              acqInterval === 'free' && acqPrice === 0 ? 'bg-primary text-primary-foreground' : 'bg-card hover:bg-muted'
+            }`}
+          >
+            Free ($0)
+          </button>
+        </div>
+      )}
+
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
         <div>
-          <label className="block text-xs font-body font-medium text-muted-foreground mb-1">Month</label>
-          <input
-            type="month"
-            value={selectedMonth}
-            onChange={e => setSelectedMonth(e.target.value)}
-            className="memphis-input w-full text-sm"
-          />
+          <label className="block text-xs font-body font-medium text-muted-foreground mb-1">Date</label>
+          <input type="date" value={acqDate} onChange={e => setAcqDate(e.target.value)} className="memphis-input w-full text-sm" />
         </div>
         <div>
-          <label className="block text-xs font-body font-medium text-muted-foreground mb-1">New MRR ($)</label>
-          <input
-            type="number"
-            value={newMrr || ''}
-            onChange={e => { setNewMrr(e.target.value === '' ? 0 : parseFloat(e.target.value)); setDirty(true); }}
-            className="memphis-input w-full text-sm"
-          />
+          <label className="block text-xs font-body font-medium text-muted-foreground mb-1">Count</label>
+          <input type="number" min="1" value={acqCount} onChange={e => setAcqCount(parseInt(e.target.value) || 1)} className="memphis-input w-full text-sm" />
         </div>
         <div>
-          <label className="block text-xs font-body font-medium text-muted-foreground mb-1">Churn Revenue ($)</label>
-          <input
-            type="number"
-            value={churnRevenue || ''}
-            onChange={e => { setChurnRevenue(e.target.value === '' ? 0 : parseFloat(e.target.value)); setDirty(true); }}
-            className="memphis-input w-full text-sm"
-          />
+          <label className="block text-xs font-body font-medium text-muted-foreground mb-1">Price ($)</label>
+          <input type="number" step="0.01" value={acqPrice || ''} onChange={e => setAcqPrice(parseFloat(e.target.value) || 0)} className="memphis-input w-full text-sm" placeholder="Any amount" />
         </div>
         <div>
-          <label className="block text-xs font-body font-medium text-muted-foreground mb-1">Churn %</label>
-          <div className="memphis-input w-full text-sm flex items-center bg-muted/30 cursor-default">
-            {churnPct}%
-          </div>
+          <label className="block text-xs font-body font-medium text-muted-foreground mb-1">Interval</label>
+          <select value={acqInterval} onChange={e => setAcqInterval(e.target.value)} className="memphis-input w-full text-sm">
+            <option value="month">Monthly</option>
+            <option value="year">Annual</option>
+            <option value="free">Free</option>
+          </select>
+        </div>
+        <div>
+          <label className="block text-xs font-body font-medium text-muted-foreground mb-1">Note</label>
+          <input type="text" value={acqNote} onChange={e => setAcqNote(e.target.value)} className="memphis-input w-full text-sm" placeholder="e.g. Standard" />
         </div>
       </div>
 
-      <button onClick={handleSave} disabled={saving || !dirty} className={`memphis-btn-primary text-sm ${!dirty ? 'opacity-50' : ''}`}>
-        {saving ? 'Saving...' : getEntryByMonth(monthDate) ? 'Update Month' : 'Save Month'}
+      <button onClick={handleAdd} disabled={saving} className="memphis-btn-primary text-sm">
+        {saving ? 'Saving...' : 'Log Acquisition'}
       </button>
 
-      {monthlyEntries.length > 0 && (
-        <div className="mt-5">
-          <h4 className="font-display font-bold text-sm mb-2">History</h4>
+      {/* Breakdown summary */}
+      <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-sm font-body">
+        <div className="bg-card p-3 rounded-lg border-2 border-foreground">
+          <div className="text-muted-foreground text-xs">Total New</div>
+          <div className="font-bold">{breakdown.totalMembers}</div>
+        </div>
+        <div className="bg-card p-3 rounded-lg border-2 border-foreground">
+          <div className="text-muted-foreground text-xs">Monthly</div>
+          <div className="font-bold">{breakdown.monthlyMembers}</div>
+        </div>
+        <div className="bg-card p-3 rounded-lg border-2 border-foreground">
+          <div className="text-muted-foreground text-xs">Annual</div>
+          <div className="font-bold">{breakdown.annualMembers}</div>
+        </div>
+        <div className="bg-card p-3 rounded-lg border-2 border-foreground">
+          <div className="text-muted-foreground text-xs">Added MRR</div>
+          <div className="font-bold">${breakdown.acquisitionMrr.toLocaleString()}</div>
+        </div>
+      </div>
+
+      {/* Recent acquisitions */}
+      {allAcqs.length > 0 && (
+        <div className="mt-4">
+          <h4 className="font-display font-bold text-sm mb-2">Recent Acquisitions</h4>
           <div className="memphis-card overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-xs font-body">
                 <thead>
                   <tr className="bg-muted">
-                    <th className="px-3 py-2 text-left font-semibold text-foreground">Month</th>
-                    <th className="px-3 py-2 text-left font-semibold text-foreground">New MRR</th>
-                    <th className="px-3 py-2 text-left font-semibold text-foreground">Churn Revenue</th>
-                    <th className="px-3 py-2 text-left font-semibold text-foreground">Churn %</th>
+                    <th className="px-3 py-2 text-left font-semibold text-foreground">Date</th>
+                    <th className="px-3 py-2 text-left font-semibold text-foreground">Count</th>
+                    <th className="px-3 py-2 text-left font-semibold text-foreground">Price</th>
+                    <th className="px-3 py-2 text-left font-semibold text-foreground">Interval</th>
+                    <th className="px-3 py-2 text-left font-semibold text-foreground">Note</th>
+                    <th className="px-3 py-2 text-left font-semibold text-foreground"></th>
                   </tr>
                 </thead>
                 <tbody>
-                  {[...monthlyEntries].reverse().map(e => {
-                    const nm = Number(e.new_mrr);
-                    const cr = Number(e.churn_revenue);
-                    const pct = nm + cr > 0 ? ((cr / (nm + cr)) * 100).toFixed(1) : '0.0';
-                    return (
-                      <tr
-                        key={e.id}
-                        className="border-t border-muted hover:bg-muted/50 cursor-pointer"
-                        onClick={() => setSelectedMonth(e.month.slice(0, 7))}
-                      >
-                        <td className="px-3 py-2">{formatMonth(e.month)}</td>
-                        <td className="px-3 py-2">${nm.toLocaleString()}</td>
-                        <td className="px-3 py-2">${cr.toLocaleString()}</td>
-                        <td className="px-3 py-2">{pct}%</td>
-                      </tr>
-                    );
-                  })}
+                  {[...allAcqs].reverse().slice(0, 20).map(a => (
+                    <tr key={a.id} className="border-t border-muted">
+                      <td className="px-3 py-2">{a.date}</td>
+                      <td className="px-3 py-2">{a.count}</td>
+                      <td className="px-3 py-2">${Number(a.tier_price)}</td>
+                      <td className="px-3 py-2 capitalize">{a.interval === 'year' ? 'Annual' : a.interval === 'free' ? 'Free' : 'Monthly'}</td>
+                      <td className="px-3 py-2">{a.note}</td>
+                      <td className="px-3 py-2">
+                        <button onClick={() => handleDelete(a.id)} className="text-destructive hover:text-destructive/80">
+                          <Trash2 size={12} />
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
