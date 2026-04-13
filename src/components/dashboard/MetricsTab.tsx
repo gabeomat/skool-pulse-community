@@ -353,9 +353,10 @@ function AcquisitionSection({ acquisitions, settings, monthlyRevenue }: { acquis
       </button>
 
       {/* Monthly revenue inputs */}
-      <div className="mt-4 grid grid-cols-2 gap-3 text-sm font-body">
+      <div className="mt-4 grid grid-cols-3 gap-3 text-sm font-body">
         <MonthlyRevenueInput label="Monthly New MRR ($)" field="new_mrr" monthlyRevenue={monthlyRevenue} />
         <MonthlyRevenueInput label="Monthly Churn Revenue ($)" field="churn_revenue" monthlyRevenue={monthlyRevenue} />
+        <MonthlyRevenueInput label="Monthly Churn (%)" field="churn_percent" monthlyRevenue={monthlyRevenue} />
       </div>
 
       {/* Recent acquisitions */}
