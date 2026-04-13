@@ -21,7 +21,7 @@ function yesterday() {
   return d.toISOString().split('T')[0];
 }
 
-export default function MetricsTab({ entries, settings, acquisitions }: Props) {
+export default function MetricsTab({ entries, settings, acquisitions, monthlyRevenue }: Props) {
   const { entries: allEntries, upsertEntry, getEntryByDate, getPreviousEntry } = entries;
   const { breakdown } = acquisitions;
 
