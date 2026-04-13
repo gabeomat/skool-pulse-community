@@ -91,8 +91,10 @@ export default function MetricsTab({ entries, settings, monthly }: Props) {
   };
 
   const latest = allEntries[allEntries.length - 1];
-  const avgTraffic = allEntries.length > 0 ? Math.round(allEntries.reduce((s, e) => s + e.traffic, 0) / allEntries.length) : 0;
-  const avgDiscovery = allEntries.length > 0 ? Math.round(allEntries.reduce((s, e) => s + e.discovery, 0) / allEntries.length) : 0;
+  const trafficEntries = allEntries.filter(e => e.traffic > 0);
+  const avgTraffic = trafficEntries.length > 0 ? Math.round(trafficEntries.reduce((s, e) => s + e.traffic, 0) / trafficEntries.length) : 0;
+  const discoveryEntries = allEntries.filter(e => e.discovery > 0);
+  const avgDiscovery = discoveryEntries.length > 0 ? Math.round(discoveryEntries.reduce((s, e) => s + e.discovery, 0) / discoveryEntries.length) : 0;
 
   const retentionData = allEntries.map(e => ({ date: e.date, retention: Number(e.retention) }));
   const trafficData = allEntries.map(e => ({ date: e.date, traffic: e.traffic, discovery: e.discovery }));
