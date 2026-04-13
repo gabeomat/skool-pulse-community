@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { useSettings } from '@/hooks/useSettings';
 import type { useDailyEntries } from '@/hooks/useDailyEntries';
+import type { MembershipTier } from '@/hooks/useSettings';
 import { toast } from 'sonner';
 
 interface Props {
@@ -8,17 +9,12 @@ interface Props {
   entries: ReturnType<typeof useDailyEntries>;
 }
 
-interface Tier {
-  label: string;
-  price: number;
-}
-
 export default function SettingsTab({ settings, entries }: Props) {
   const { settings: s, updateSettings } = settings;
   const [communityName, setCommunityName] = useState(s.community_name);
   const [mrrGoal, setMrrGoal] = useState(s.mrr_goal);
   const [communityContext, setCommunityContext] = useState(s.community_context);
-  const [tiers, setTiers] = useState<Tier[]>([]);
+  const [tiers, setTiers] = useState<MembershipTier[]>(s.membership_tiers);
   const [dirty, setDirty] = useState(false);
 
   const wordCount = communityContext.trim() ? communityContext.trim().split(/\s+/).length : 0;
@@ -28,10 +24,7 @@ export default function SettingsTab({ settings, entries }: Props) {
     setCommunityName(s.community_name);
     setMrrGoal(s.mrr_goal);
     setCommunityContext(s.community_context);
-    const rawTiers = (s as any).membership_tiers;
-    if (Array.isArray(rawTiers)) {
-      setTiers(rawTiers);
-    }
+    setTiers(s.membership_tiers);
   }, [s]);
 
   const handleSave = async () => {
@@ -43,12 +36,8 @@ export default function SettingsTab({ settings, entries }: Props) {
       community_name: communityName,
       mrr_goal: mrrGoal,
       community_context: communityContext,
-    } as any);
-    // Also update tiers
-    const { supabase } = await import('@/integrations/supabase/client');
-    const { useAuth } = await import('@/hooks/useAuth');
-    // We need user id — get from settings hook's internal state
-    await supabase.from('user_settings').update({ membership_tiers: tiers } as any).eq('community_name', communityName);
+      membership_tiers: tiers,
+    });
     setDirty(false);
     toast.success('Settings saved!');
   };
@@ -63,17 +52,15 @@ export default function SettingsTab({ settings, entries }: Props) {
     setDirty(true);
   };
 
-  const updateTier = (idx: number, field: keyof Tier, value: string | number) => {
+  const updateTier = (idx: number, field: keyof MembershipTier, value: string | number) => {
     setTiers(prev => prev.map((t, i) => i === idx ? { ...t, [field]: value } : t));
     setDirty(true);
   };
 
   return (
     <div className="max-w-xl mx-auto space-y-6">
-      {/* General Settings */}
       <div className="memphis-card-coral p-6">
         <h3 className="font-display font-bold text-xl mb-4">General Settings</h3>
-
         <div className="space-y-4">
           <div>
             <label className="block text-sm font-body font-medium text-foreground mb-1">Community Name</label>
@@ -84,7 +71,6 @@ export default function SettingsTab({ settings, entries }: Props) {
               placeholder="My Awesome Community"
             />
           </div>
-
           <div>
             <label className="block text-sm font-body font-medium text-foreground mb-1">MRR Goal ($)</label>
             <input
@@ -97,13 +83,11 @@ export default function SettingsTab({ settings, entries }: Props) {
         </div>
       </div>
 
-      {/* Membership Tiers */}
       <div className="memphis-card-teal p-6">
         <h3 className="font-display font-bold text-xl mb-2">Membership Tiers</h3>
         <p className="text-xs font-body text-muted-foreground mb-4">
           Set your current pricing tiers. These show as quick-select buttons when logging new members. Changing prices here won't affect previously logged acquisitions.
         </p>
-
         <div className="space-y-3">
           {tiers.map((tier, idx) => (
             <div key={idx} className="flex items-center gap-3">
