@@ -69,25 +69,25 @@ export default function StrategicSnapshot({ entries }: Props) {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="memphis-card p-4 border-t-4 border-t-secondary">
           <div className="flex items-center gap-2 mb-2">
-            <Zap size={16} className="text-secondary" />
+            <Zap size={16} className="text-foreground" />
             <h4 className="font-display font-bold text-sm">What Changed</h4>
           </div>
           <ul className="text-xs font-body space-y-1">
             {signals.changed.map((s, i) => <li key={i}>• {s}</li>)}
           </ul>
         </div>
-        <div className="memphis-card p-4 border-t-4 border-t-primary">
+        <div className="memphis-card p-4 border-t-4 border-t-tertiary">
           <div className="flex items-center gap-2 mb-2">
-            <AlertTriangle size={16} className="text-primary" />
+            <AlertTriangle size={16} className="text-tertiary" />
             <h4 className="font-display font-bold text-sm">What Looks Off</h4>
           </div>
           <ul className="text-xs font-body space-y-1">
             {signals.looksOff.map((s, i) => <li key={i}>• {s}</li>)}
           </ul>
         </div>
-        <div className="memphis-card p-4 border-t-4 border-t-tertiary">
+        <div className="memphis-card p-4 border-t-4 border-t-accent">
           <div className="flex items-center gap-2 mb-2">
-            <Target size={16} className="text-tertiary" />
+            <Target size={16} className="text-accent" />
             <h4 className="font-display font-bold text-sm">What to Focus on Next</h4>
           </div>
           <ul className="text-xs font-body space-y-1">

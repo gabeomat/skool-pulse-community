@@ -16,9 +16,9 @@ const borderColors = {
 };
 
 const iconBg = {
-  primary: 'bg-primary/10 text-primary',
-  secondary: 'bg-secondary/10 text-secondary',
-  tertiary: 'bg-tertiary/10 text-tertiary',
+  primary: 'bg-primary/20 text-foreground',
+  secondary: 'bg-secondary/10 text-foreground',
+  tertiary: 'bg-tertiary/20 text-foreground',
 };
 
 export default function KpiCard({ title, value, subtitle, icon: Icon, tiltClass, accentColor }: Props) {

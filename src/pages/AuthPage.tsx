@@ -71,7 +71,7 @@ export default function AuthPage() {
           {isLogin ? "Don't have an account?" : 'Already have an account?'}{' '}
           <button
             onClick={() => setIsLogin(!isLogin)}
-            className="text-primary font-semibold hover:underline"
+            className="text-foreground font-bold underline hover:text-accent"
           >
             {isLogin ? 'Sign Up' : 'Sign In'}
           </button>

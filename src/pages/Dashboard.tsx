@@ -53,7 +53,7 @@ export default function Dashboard() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-5 py-3 text-sm font-display font-semibold border-b-[3px] transition-colors whitespace-nowrap ${
                   active
-                    ? 'border-primary text-primary'
+                    ? 'border-primary text-foreground'
                     : 'border-transparent text-muted-foreground hover:text-foreground'
                 }`}
               >

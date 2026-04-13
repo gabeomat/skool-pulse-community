@@ -19,7 +19,7 @@ export default function MrrGoalBar({ current, goal }: Props) {
           className="h-full rounded-full transition-all duration-700 ease-out"
           style={{
             width: `${pct}%`,
-            background: 'linear-gradient(90deg, hsl(12,76%,59%), hsl(43,76%,66%))',
+            background: 'linear-gradient(90deg, hsl(var(--primary)), hsl(var(--tertiary)))',
           }}
         />
         <span className="absolute inset-0 flex items-center justify-center text-xs font-display font-bold text-foreground">

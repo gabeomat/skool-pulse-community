@@ -200,7 +200,7 @@ export default function TasksTab({ tasks }: Props) {
               <div
                 key={d.date}
                 className={`aspect-square rounded-md border ${isToday ? 'ring-2 ring-primary ring-offset-1' : 'border-foreground/20'}`}
-                style={{ backgroundColor: intensity > 0 ? `hsl(174 57% 39% / ${intensity})` : 'hsl(var(--muted))' }}
+                style={{ backgroundColor: intensity > 0 ? `hsl(160 50% 30% / ${intensity})` : 'hsl(var(--muted))' }}
                 title={`${d.date}: Impact ${d.score}/${d.max}`}
               />
             );
