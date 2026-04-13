@@ -8,6 +8,7 @@ export interface MonthlyRevenue {
   month: string;
   new_mrr: number;
   churn_revenue: number;
+  churn_percent: number;
   created_at: string;
   updated_at: string;
 }
@@ -30,12 +31,18 @@ export function useMonthlyRevenue() {
 
   useEffect(() => { fetchRecords(); }, [fetchRecords]);
 
-  const upsertMonthlyRevenue = async (month: string, new_mrr: number, churn_revenue: number) => {
+  const upsertMonthlyRevenue = async (month: string, fields: { new_mrr?: number; churn_revenue?: number; churn_percent?: number }) => {
     if (!user) return;
+    const existing = records.find(r => r.month === month);
+    const merged = {
+      new_mrr: fields.new_mrr ?? (existing ? Number(existing.new_mrr) : 0),
+      churn_revenue: fields.churn_revenue ?? (existing ? Number(existing.churn_revenue) : 0),
+      churn_percent: fields.churn_percent ?? (existing ? Number(existing.churn_percent) : 0),
+    };
     const { error } = await supabase
       .from('monthly_revenue')
       .upsert(
-        { user_id: user.id, month, new_mrr, churn_revenue },
+        { user_id: user.id, month, ...merged },
         { onConflict: 'user_id,month' }
       );
     if (!error) await fetchRecords();

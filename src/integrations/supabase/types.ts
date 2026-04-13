@@ -142,6 +142,7 @@ export type Database = {
       }
       monthly_revenue: {
         Row: {
+          churn_percent: number
           churn_revenue: number
           created_at: string
           id: string
@@ -151,6 +152,7 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          churn_percent?: number
           churn_revenue?: number
           created_at?: string
           id?: string
@@ -160,6 +162,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          churn_percent?: number
           churn_revenue?: number
           created_at?: string
           id?: string
