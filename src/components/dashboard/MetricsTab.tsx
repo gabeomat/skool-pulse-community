@@ -403,3 +403,52 @@ function AcquisitionSection({ acquisitions, settings, monthlyRevenue }: { acquis
     </div>
   );
 }
+
+function MonthlyRevenueInput({ label, field, monthlyRevenue }: { label: string; field: 'new_mrr' | 'churn_revenue'; monthlyRevenue: ReturnType<typeof useMonthlyRevenue> }) {
+  const { currentRecord, upsertMonthlyRevenue } = monthlyRevenue;
+  const currentMonth = new Date().toISOString().slice(0, 7) + '-01';
+  const [value, setValue] = useState(currentRecord ? Number(currentRecord[field]) : 0);
+  const [saved, setSaved] = useState(true);
+
+  useEffect(() => {
+    setValue(currentRecord ? Number(currentRecord[field]) : 0);
+    setSaved(true);
+  }, [currentRecord, field]);
+
+  const handleSave = async () => {
+    const other = field === 'new_mrr' ? 'churn_revenue' : 'new_mrr';
+    const otherVal = currentRecord ? Number(currentRecord[other]) : 0;
+    const result = await upsertMonthlyRevenue(
+      currentMonth,
+      field === 'new_mrr' ? value : otherVal,
+      field === 'churn_revenue' ? value : otherVal
+    );
+    if (result?.error) {
+      toast.error('Failed to save');
+    } else {
+      toast.success('Saved!');
+      setSaved(true);
+    }
+  };
+
+  return (
+    <div className="bg-card p-3 rounded-lg border-2 border-foreground">
+      <div className="text-muted-foreground text-xs mb-1">{label}</div>
+      <div className="flex items-center gap-2">
+        <input
+          type="number"
+          step="0.01"
+          value={value || ''}
+          onChange={e => { setValue(parseFloat(e.target.value) || 0); setSaved(false); }}
+          className="memphis-input w-full text-sm font-bold"
+          placeholder="0"
+        />
+        {!saved && (
+          <button onClick={handleSave} className="text-xs font-display font-semibold text-primary hover:underline whitespace-nowrap">
+            Save
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
