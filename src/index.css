@@ -48,14 +48,14 @@
     --chart-amber: 30 90% 55%;
     --chart-rose: 350 70% 50%;
 
-    --sidebar-background: 72 40% 88%;
+    --sidebar-background: 193 59% 89%;
     --sidebar-foreground: 0 0% 8%;
-    --sidebar-primary: 72 74% 52%;
+    --sidebar-primary: 193 59% 70%;
     --sidebar-primary-foreground: 0 0% 8%;
     --sidebar-accent: 0 0% 8%;
     --sidebar-accent-foreground: 0 0% 100%;
     --sidebar-border: 0 0% 8%;
-    --sidebar-ring: 72 74% 52%;
+    --sidebar-ring: 193 59% 70%;
   }
 }
 
