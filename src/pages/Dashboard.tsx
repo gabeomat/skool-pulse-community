@@ -4,6 +4,7 @@ import { useSettings } from '@/hooks/useSettings';
 import { useDailyEntries } from '@/hooks/useDailyEntries';
 import { useTasks } from '@/hooks/useTasks';
 import { useAcquisitions } from '@/hooks/useAcquisitions';
+import { useMonthlyRevenue } from '@/hooks/useMonthlyRevenue';
 import OverviewTab from '@/components/dashboard/OverviewTab';
 import MetricsTab from '@/components/dashboard/MetricsTab';
 import TasksTab from '@/components/dashboard/TasksTab';
@@ -23,6 +24,7 @@ export default function Dashboard() {
   const entriesHook = useDailyEntries();
   const tasksHook = useTasks();
   const acquisitionsHook = useAcquisitions();
+  const monthlyRevenueHook = useMonthlyRevenue();
   const [activeTab, setActiveTab] = useState('overview');
 
   const communityName = settingsHook.settings.community_name;
@@ -68,7 +70,7 @@ export default function Dashboard() {
           <OverviewTab entries={entriesHook} settings={settingsHook} tasks={tasksHook} acquisitions={acquisitionsHook} />
         )}
         {activeTab === 'metrics' && (
-          <MetricsTab entries={entriesHook} settings={settingsHook} acquisitions={acquisitionsHook} />
+          <MetricsTab entries={entriesHook} settings={settingsHook} acquisitions={acquisitionsHook} monthlyRevenue={monthlyRevenueHook} />
         )}
         {activeTab === 'tasks' && (
           <TasksTab tasks={tasksHook} />

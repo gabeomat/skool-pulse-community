@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import type { useDailyEntries } from '@/hooks/useDailyEntries';
 import type { useSettings } from '@/hooks/useSettings';
 import type { useAcquisitions } from '@/hooks/useAcquisitions';
+import type { useMonthlyRevenue } from '@/hooks/useMonthlyRevenue';
 import KpiCard from './KpiCard';
 import { toast } from 'sonner';
 import { DollarSign, ShieldCheck, Users, TrendingUp, Eye, Trash2, UserPlus } from 'lucide-react';
@@ -11,6 +12,7 @@ interface Props {
   entries: ReturnType<typeof useDailyEntries>;
   settings: ReturnType<typeof useSettings>;
   acquisitions: ReturnType<typeof useAcquisitions>;
+  monthlyRevenue: ReturnType<typeof useMonthlyRevenue>;
 }
 
 function yesterday() {
@@ -19,7 +21,7 @@ function yesterday() {
   return d.toISOString().split('T')[0];
 }
 
-export default function MetricsTab({ entries, settings, acquisitions }: Props) {
+export default function MetricsTab({ entries, settings, acquisitions, monthlyRevenue }: Props) {
   const { entries: allEntries, upsertEntry, getEntryByDate, getPreviousEntry } = entries;
   const { breakdown } = acquisitions;
 
@@ -163,8 +165,7 @@ export default function MetricsTab({ entries, settings, acquisitions }: Props) {
         </button>
       </div>
 
-      {/* Acquisition Logging */}
-      <AcquisitionSection acquisitions={acquisitions} settings={settings} />
+      <AcquisitionSection acquisitions={acquisitions} settings={settings} monthlyRevenue={monthlyRevenue} />
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <KpiCard title="Latest MRR" value={`$${Number(latest?.mrr || 0).toLocaleString()}`} icon={DollarSign} tiltClass="kpi-tilt-1" accentColor="primary" />
@@ -240,7 +241,7 @@ export default function MetricsTab({ entries, settings, acquisitions }: Props) {
   );
 }
 
-function AcquisitionSection({ acquisitions, settings }: { acquisitions: ReturnType<typeof useAcquisitions>; settings: ReturnType<typeof useSettings> }) {
+function AcquisitionSection({ acquisitions, settings, monthlyRevenue }: { acquisitions: ReturnType<typeof useAcquisitions>; settings: ReturnType<typeof useSettings>; monthlyRevenue: ReturnType<typeof useMonthlyRevenue> }) {
   const { acquisitions: allAcqs, addAcquisition, deleteAcquisition, breakdown } = acquisitions;
   const tiers = (settings.settings as any).membership_tiers as Array<{ label: string; price: number }> | undefined;
 
@@ -352,23 +353,13 @@ function AcquisitionSection({ acquisitions, settings }: { acquisitions: ReturnTy
       </button>
 
       {/* Breakdown summary */}
-      <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-sm font-body">
+      <div className="mt-4 grid grid-cols-3 gap-3 text-sm font-body">
         <div className="bg-card p-3 rounded-lg border-2 border-foreground">
           <div className="text-muted-foreground text-xs">Total New</div>
           <div className="font-bold">{breakdown.totalMembers}</div>
         </div>
-        <div className="bg-card p-3 rounded-lg border-2 border-foreground">
-          <div className="text-muted-foreground text-xs">Monthly</div>
-          <div className="font-bold">{breakdown.monthlyMembers}</div>
-        </div>
-        <div className="bg-card p-3 rounded-lg border-2 border-foreground">
-          <div className="text-muted-foreground text-xs">Annual</div>
-          <div className="font-bold">{breakdown.annualMembers}</div>
-        </div>
-        <div className="bg-card p-3 rounded-lg border-2 border-foreground">
-          <div className="text-muted-foreground text-xs">Added MRR</div>
-          <div className="font-bold">${breakdown.acquisitionMrr.toLocaleString()}</div>
-        </div>
+        <MonthlyRevenueInput label="Monthly New MRR ($)" field="new_mrr" monthlyRevenue={monthlyRevenue} />
+        <MonthlyRevenueInput label="Monthly Churn Revenue ($)" field="churn_revenue" monthlyRevenue={monthlyRevenue} />
       </div>
 
       {/* Recent acquisitions */}
@@ -409,6 +400,55 @@ function AcquisitionSection({ acquisitions, settings }: { acquisitions: ReturnTy
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function MonthlyRevenueInput({ label, field, monthlyRevenue }: { label: string; field: 'new_mrr' | 'churn_revenue'; monthlyRevenue: ReturnType<typeof useMonthlyRevenue> }) {
+  const { currentRecord, upsertMonthlyRevenue } = monthlyRevenue;
+  const currentMonth = new Date().toISOString().slice(0, 7) + '-01';
+  const [value, setValue] = useState(currentRecord ? Number(currentRecord[field]) : 0);
+  const [saved, setSaved] = useState(true);
+
+  useEffect(() => {
+    setValue(currentRecord ? Number(currentRecord[field]) : 0);
+    setSaved(true);
+  }, [currentRecord, field]);
+
+  const handleSave = async () => {
+    const other = field === 'new_mrr' ? 'churn_revenue' : 'new_mrr';
+    const otherVal = currentRecord ? Number(currentRecord[other]) : 0;
+    const result = await upsertMonthlyRevenue(
+      currentMonth,
+      field === 'new_mrr' ? value : otherVal,
+      field === 'churn_revenue' ? value : otherVal
+    );
+    if (result?.error) {
+      toast.error('Failed to save');
+    } else {
+      toast.success('Saved!');
+      setSaved(true);
+    }
+  };
+
+  return (
+    <div className="bg-card p-3 rounded-lg border-2 border-foreground">
+      <div className="text-muted-foreground text-xs mb-1">{label}</div>
+      <div className="flex items-center gap-2">
+        <input
+          type="number"
+          step="0.01"
+          value={value || ''}
+          onChange={e => { setValue(parseFloat(e.target.value) || 0); setSaved(false); }}
+          className="memphis-input w-full text-sm font-bold"
+          placeholder="0"
+        />
+        {!saved && (
+          <button onClick={handleSave} className="text-xs font-display font-semibold text-primary hover:underline whitespace-nowrap">
+            Save
+          </button>
+        )}
+      </div>
     </div>
   );
 }
