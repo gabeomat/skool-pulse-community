@@ -65,6 +65,12 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        chart: {
+          lime: "hsl(var(--chart-lime))",
+          emerald: "hsl(var(--chart-emerald))",
+          amber: "hsl(var(--chart-amber))",
+          rose: "hsl(var(--chart-rose))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
