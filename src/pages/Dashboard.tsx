@@ -3,7 +3,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useSettings } from '@/hooks/useSettings';
 import { useDailyEntries } from '@/hooks/useDailyEntries';
 import { useTasks } from '@/hooks/useTasks';
-import { useMonthlyEntries } from '@/hooks/useMonthlyEntries';
+import { useAcquisitions } from '@/hooks/useAcquisitions';
 import OverviewTab from '@/components/dashboard/OverviewTab';
 import MetricsTab from '@/components/dashboard/MetricsTab';
 import TasksTab from '@/components/dashboard/TasksTab';
@@ -22,14 +22,13 @@ export default function Dashboard() {
   const settingsHook = useSettings();
   const entriesHook = useDailyEntries();
   const tasksHook = useTasks();
-  const monthlyHook = useMonthlyEntries();
+  const acquisitionsHook = useAcquisitions();
   const [activeTab, setActiveTab] = useState('overview');
 
   const communityName = settingsHook.settings.community_name;
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
       <header className="border-b-[2.5px] border-foreground bg-card px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <h1 className="text-xl font-display font-bold text-foreground">
@@ -41,7 +40,6 @@ export default function Dashboard() {
         </button>
       </header>
 
-      {/* Tab Bar */}
       <nav className="border-b-[2.5px] border-foreground bg-card overflow-x-auto">
         <div className="flex px-4">
           {tabs.map(tab => {
@@ -65,19 +63,18 @@ export default function Dashboard() {
         </div>
       </nav>
 
-      {/* Tab Content */}
       <main className="max-w-7xl mx-auto px-4 py-6">
         {activeTab === 'overview' && (
-          <OverviewTab entries={entriesHook} settings={settingsHook} tasks={tasksHook} monthly={monthlyHook} />
+          <OverviewTab entries={entriesHook} settings={settingsHook} tasks={tasksHook} acquisitions={acquisitionsHook} />
         )}
         {activeTab === 'metrics' && (
-          <MetricsTab entries={entriesHook} settings={settingsHook} monthly={monthlyHook} />
+          <MetricsTab entries={entriesHook} settings={settingsHook} acquisitions={acquisitionsHook} />
         )}
         {activeTab === 'tasks' && (
           <TasksTab tasks={tasksHook} />
         )}
         {activeTab === 'settings' && (
-          <SettingsTab settings={settingsHook} entries={entriesHook} monthly={monthlyHook} />
+          <SettingsTab settings={settingsHook} entries={entriesHook} />
         )}
       </main>
     </div>
