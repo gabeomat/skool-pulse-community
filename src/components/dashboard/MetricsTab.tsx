@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import type { useDailyEntries } from '@/hooks/useDailyEntries';
 import type { useSettings } from '@/hooks/useSettings';
 import type { useAcquisitions } from '@/hooks/useAcquisitions';
+import type { useMonthlyRevenue } from '@/hooks/useMonthlyRevenue';
 import KpiCard from './KpiCard';
 import { toast } from 'sonner';
 import { DollarSign, ShieldCheck, Users, TrendingUp, Eye, Trash2, UserPlus } from 'lucide-react';
@@ -11,6 +12,7 @@ interface Props {
   entries: ReturnType<typeof useDailyEntries>;
   settings: ReturnType<typeof useSettings>;
   acquisitions: ReturnType<typeof useAcquisitions>;
+  monthlyRevenue: ReturnType<typeof useMonthlyRevenue>;
 }
 
 function yesterday() {
