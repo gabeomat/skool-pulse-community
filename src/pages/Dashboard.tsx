@@ -70,7 +70,7 @@ export default function Dashboard() {
           <OverviewTab entries={entriesHook} settings={settingsHook} tasks={tasksHook} acquisitions={acquisitionsHook} />
         )}
         {activeTab === 'metrics' && (
-          <MetricsTab entries={entriesHook} settings={settingsHook} acquisitions={acquisitionsHook} />
+          <MetricsTab entries={entriesHook} settings={settingsHook} acquisitions={acquisitionsHook} monthlyRevenue={monthlyRevenueHook} />
         )}
         {activeTab === 'tasks' && (
           <TasksTab tasks={tasksHook} />
