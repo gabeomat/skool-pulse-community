@@ -401,7 +401,7 @@ function AcquisitionSection({ acquisitions, settings, monthlyRevenue }: { acquis
   );
 }
 
-function MonthlyRevenueInput({ label, field, monthlyRevenue }: { label: string; field: 'new_mrr' | 'churn_revenue'; monthlyRevenue: ReturnType<typeof useMonthlyRevenue> }) {
+function MonthlyRevenueInput({ label, field, monthlyRevenue }: { label: string; field: 'new_mrr' | 'churn_revenue' | 'churn_percent'; monthlyRevenue: ReturnType<typeof useMonthlyRevenue> }) {
   const { currentRecord, upsertMonthlyRevenue } = monthlyRevenue;
   const currentMonth = new Date().toISOString().slice(0, 7) + '-01';
   const [value, setValue] = useState(currentRecord ? Number(currentRecord[field]) : 0);
@@ -413,13 +413,14 @@ function MonthlyRevenueInput({ label, field, monthlyRevenue }: { label: string; 
   }, [currentRecord, field]);
 
   const handleSave = async () => {
-    const other = field === 'new_mrr' ? 'churn_revenue' : 'new_mrr';
-    const otherVal = currentRecord ? Number(currentRecord[other]) : 0;
-    const result = await upsertMonthlyRevenue(
-      currentMonth,
-      field === 'new_mrr' ? value : otherVal,
-      field === 'churn_revenue' ? value : otherVal
-    );
+    const result = await upsertMonthlyRevenue(currentMonth, { [field]: value });
+    if (result?.error) {
+      toast.error('Failed to save');
+    } else {
+      toast.success('Saved!');
+      setSaved(true);
+    }
+  };
     if (result?.error) {
       toast.error('Failed to save');
     } else {
