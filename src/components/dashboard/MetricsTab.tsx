@@ -353,23 +353,13 @@ function AcquisitionSection({ acquisitions, settings, monthlyRevenue }: { acquis
       </button>
 
       {/* Breakdown summary */}
-      <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-sm font-body">
+      <div className="mt-4 grid grid-cols-3 gap-3 text-sm font-body">
         <div className="bg-card p-3 rounded-lg border-2 border-foreground">
           <div className="text-muted-foreground text-xs">Total New</div>
           <div className="font-bold">{breakdown.totalMembers}</div>
         </div>
-        <div className="bg-card p-3 rounded-lg border-2 border-foreground">
-          <div className="text-muted-foreground text-xs">Monthly</div>
-          <div className="font-bold">{breakdown.monthlyMembers}</div>
-        </div>
-        <div className="bg-card p-3 rounded-lg border-2 border-foreground">
-          <div className="text-muted-foreground text-xs">Annual</div>
-          <div className="font-bold">{breakdown.annualMembers}</div>
-        </div>
-        <div className="bg-card p-3 rounded-lg border-2 border-foreground">
-          <div className="text-muted-foreground text-xs">Added MRR</div>
-          <div className="font-bold">${breakdown.acquisitionMrr.toLocaleString()}</div>
-        </div>
+        <MonthlyRevenueInput label="Monthly New MRR ($)" field="new_mrr" monthlyRevenue={monthlyRevenue} />
+        <MonthlyRevenueInput label="Monthly Churn Revenue ($)" field="churn_revenue" monthlyRevenue={monthlyRevenue} />
       </div>
 
       {/* Recent acquisitions */}
