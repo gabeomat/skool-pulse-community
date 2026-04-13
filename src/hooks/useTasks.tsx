@@ -6,16 +6,16 @@ import type { Tables } from '@/integrations/supabase/types';
 export type Task = Tables<'tasks'>;
 
 const DEFAULT_TASKS = [
-  { label: 'Check community activity', category: 'daily_ops', weight: 1, sort_order: 0 },
-  { label: 'Enter Skool metrics', category: 'daily_ops', weight: 1, sort_order: 1 },
-  { label: 'Respond to member posts/DMs', category: 'daily_ops', weight: 2, sort_order: 2 },
-  { label: 'Post in community', category: 'content_visibility', weight: 2, sort_order: 0 },
-  { label: 'Create or schedule content', category: 'content_visibility', weight: 3, sort_order: 1 },
-  { label: 'Review growth channels', category: 'growth_moves', weight: 2, sort_order: 0 },
-  { label: 'Do one outreach action', category: 'growth_moves', weight: 3, sort_order: 1 },
-  { label: 'Work on current project', category: 'product_value', weight: 3, sort_order: 0 },
-  { label: 'Review member feedback', category: 'product_value', weight: 2, sort_order: 1 },
-  { label: 'Build or ship something new', category: 'product_value', weight: 4, sort_order: 2 },
+  { label: 'Enter Skool Metrics', category: 'daily_ops', weight: 1, sort_order: 0 },
+  { label: 'Post in My Community', category: 'daily_ops', weight: 2, sort_order: 1 },
+  { label: 'Engage with my members', category: 'daily_ops', weight: 2, sort_order: 2 },
+  { label: 'Post in Other Community', category: 'content_visibility', weight: 2, sort_order: 0 },
+  { label: 'Share Social Media Content', category: 'content_visibility', weight: 2, sort_order: 1 },
+  { label: 'Share YouTube Video', category: 'content_visibility', weight: 3, sort_order: 2 },
+  { label: 'Email my list', category: 'content_visibility', weight: 3, sort_order: 3 },
+  { label: 'Work on current projects', category: 'product_value', weight: 3, sort_order: 0 },
+  { label: 'Deliver something new to the community', category: 'product_value', weight: 4, sort_order: 1 },
+  { label: 'DM members - extra touch points', category: 'product_value', weight: 2, sort_order: 2 },
 ];
 
 export function useTasks() {

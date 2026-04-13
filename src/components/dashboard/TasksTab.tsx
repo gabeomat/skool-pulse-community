@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import type { useTasks, Task } from '@/hooks/useTasks';
-import { Settings, Pencil, Rocket, Hammer, Plus, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Settings, Pencil, Hammer, Plus, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface Props {
@@ -10,8 +10,7 @@ interface Props {
 const CATEGORIES = [
   { id: 'daily_ops', label: 'Daily Ops', icon: Settings, color: 'primary' },
   { id: 'content_visibility', label: 'Content & Visibility', icon: Pencil, color: 'secondary' },
-  { id: 'growth_moves', label: 'Growth Moves', icon: Rocket, color: 'tertiary' },
-  { id: 'product_value', label: 'Product & Value', icon: Hammer, color: 'primary' },
+  { id: 'product_value', label: 'Product & Value', icon: Hammer, color: 'tertiary' },
 ] as const;
 
 function formatDate(dateStr: string) {
