@@ -165,8 +165,7 @@ export default function MetricsTab({ entries, settings, acquisitions, monthlyRev
         </button>
       </div>
 
-      {/* Acquisition Logging */}
-      <AcquisitionSection acquisitions={acquisitions} settings={settings} />
+      <AcquisitionSection acquisitions={acquisitions} settings={settings} monthlyRevenue={monthlyRevenue} />
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <KpiCard title="Latest MRR" value={`$${Number(latest?.mrr || 0).toLocaleString()}`} icon={DollarSign} tiltClass="kpi-tilt-1" accentColor="primary" />
