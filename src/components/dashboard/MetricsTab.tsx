@@ -241,7 +241,7 @@ export default function MetricsTab({ entries, settings, acquisitions, monthlyRev
   );
 }
 
-function AcquisitionSection({ acquisitions, settings }: { acquisitions: ReturnType<typeof useAcquisitions>; settings: ReturnType<typeof useSettings> }) {
+function AcquisitionSection({ acquisitions, settings, monthlyRevenue }: { acquisitions: ReturnType<typeof useAcquisitions>; settings: ReturnType<typeof useSettings>; monthlyRevenue: ReturnType<typeof useMonthlyRevenue> }) {
   const { acquisitions: allAcqs, addAcquisition, deleteAcquisition, breakdown } = acquisitions;
   const tiers = (settings.settings as any).membership_tiers as Array<{ label: string; price: number }> | undefined;
 
