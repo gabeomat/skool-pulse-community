@@ -105,7 +105,7 @@ export default function MetricsTab({ entries, settings, monthly }: Props) {
       <div className="memphis-card-coral p-6">
         <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
           <h3 className="font-display font-bold text-xl">Daily Entry</h3>
-          {dirty && <span className="text-xs font-body text-primary font-semibold bg-primary/10 px-3 py-1 rounded-full">⚠ Unsaved changes</span>}
+          {dirty && <span className="text-xs font-body text-foreground font-semibold bg-tertiary/20 px-3 py-1 rounded-full">⚠ Unsaved changes</span>}
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
@@ -183,25 +183,25 @@ export default function MetricsTab({ entries, settings, monthly }: Props) {
         <div className="memphis-card-coral p-5">
           <h3 className="font-display font-bold text-sm mb-3">MRR Over Time</h3>
           <ResponsiveContainer width="100%" height={200}>
-            <LineChart data={mrrData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="date" tick={{ fontSize: 10 }} /><YAxis tick={{ fontSize: 10 }} /><Tooltip /><Line type="monotone" dataKey="mrr" stroke="hsl(12,76%,59%)" strokeWidth={2} /></LineChart>
+            <LineChart data={mrrData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="date" tick={{ fontSize: 10 }} /><YAxis tick={{ fontSize: 10 }} /><Tooltip /><Line type="monotone" dataKey="mrr" stroke="hsl(160,50%,30%)" strokeWidth={2} /></LineChart>
           </ResponsiveContainer>
         </div>
         <div className="memphis-card-teal p-5">
           <h3 className="font-display font-bold text-sm mb-3">Retention %</h3>
           <ResponsiveContainer width="100%" height={200}>
-            <LineChart data={retentionData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="date" tick={{ fontSize: 10 }} /><YAxis domain={[80, 100]} tick={{ fontSize: 10 }} /><Tooltip /><Line type="monotone" dataKey="retention" stroke="hsl(174,57%,39%)" strokeWidth={2} /></LineChart>
+            <LineChart data={retentionData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="date" tick={{ fontSize: 10 }} /><YAxis domain={[80, 100]} tick={{ fontSize: 10 }} /><Tooltip /><Line type="monotone" dataKey="retention" stroke="hsl(30,90%,55%)" strokeWidth={2} /></LineChart>
           </ResponsiveContainer>
         </div>
         <div className="memphis-card-yellow p-5">
           <h3 className="font-display font-bold text-sm mb-3">Traffic & Discovery</h3>
           <ResponsiveContainer width="100%" height={200}>
-            <LineChart data={trafficData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="date" tick={{ fontSize: 10 }} /><YAxis yAxisId="left" tick={{ fontSize: 10 }} /><YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10 }} /><Tooltip /><Line yAxisId="left" type="monotone" dataKey="traffic" stroke="hsl(12,76%,59%)" strokeWidth={2} /><Line yAxisId="right" type="monotone" dataKey="discovery" stroke="hsl(174,57%,39%)" strokeWidth={2} /><Legend /></LineChart>
+            <LineChart data={trafficData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="date" tick={{ fontSize: 10 }} /><YAxis yAxisId="left" tick={{ fontSize: 10 }} /><YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10 }} /><Tooltip /><Line yAxisId="left" type="monotone" dataKey="traffic" stroke="hsl(160,50%,30%)" strokeWidth={2} /><Line yAxisId="right" type="monotone" dataKey="discovery" stroke="hsl(30,90%,55%)" strokeWidth={2} /><Legend /></LineChart>
           </ResponsiveContainer>
         </div>
         <div className="memphis-card p-5 border-t-4 border-t-secondary">
           <h3 className="font-display font-bold text-sm mb-3">Community Activity</h3>
           <ResponsiveContainer width="100%" height={200}>
-            <BarChart data={activityData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="date" tick={{ fontSize: 10 }} /><YAxis tick={{ fontSize: 10 }} /><Tooltip /><Bar dataKey="profile" fill="hsl(12,76%,59%)" name="Profile" /><Bar dataKey="group" fill="hsl(174,57%,39%)" name="Group" /><Legend /></BarChart>
+            <BarChart data={activityData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="date" tick={{ fontSize: 10 }} /><YAxis tick={{ fontSize: 10 }} /><Tooltip /><Bar dataKey="profile" fill="hsl(72,74%,52%)" name="Profile" /><Bar dataKey="group" fill="hsl(160,50%,30%)" name="Group" /><Legend /></BarChart>
           </ResponsiveContainer>
         </div>
       </div>
