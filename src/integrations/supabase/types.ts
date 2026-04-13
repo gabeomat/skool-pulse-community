@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      acquisitions: {
+        Row: {
+          count: number
+          created_at: string
+          date: string
+          id: string
+          interval: string
+          note: string
+          tier_price: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          count?: number
+          created_at?: string
+          date: string
+          id?: string
+          interval?: string
+          note?: string
+          tier_price?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          count?: number
+          created_at?: string
+          date?: string
+          id?: string
+          interval?: string
+          note?: string
+          tier_price?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       ai_insights: {
         Row: {
           created_at: string
@@ -99,36 +135,6 @@ export type Database = {
           retention?: number
           tier_conversions?: Json
           traffic?: number
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
-      monthly_entries: {
-        Row: {
-          churn_revenue: number
-          created_at: string
-          id: string
-          month: string
-          new_mrr: number
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          churn_revenue?: number
-          created_at?: string
-          id?: string
-          month: string
-          new_mrr?: number
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          churn_revenue?: number
-          created_at?: string
-          id?: string
-          month?: string
-          new_mrr?: number
           updated_at?: string
           user_id?: string
         }
