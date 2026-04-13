@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import type { useTasks, Task } from '@/hooks/useTasks';
-import { Settings, Pencil, Rocket, Hammer, Plus, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Settings, Pencil, Hammer, Plus, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface Props {
