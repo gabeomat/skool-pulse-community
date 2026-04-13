@@ -4,53 +4,53 @@
 
 @layer base {
   :root {
-    --background: 30 33% 97%;
-    --foreground: 240 33% 14%;
+    --background: 72 65% 85%;
+    --foreground: 0 0% 8%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 240 33% 14%;
+    --card: 60 20% 97%;
+    --card-foreground: 0 0% 8%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 33% 14%;
+    --popover: 60 20% 97%;
+    --popover-foreground: 0 0% 8%;
 
-    --primary: 12 76% 59%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 72 74% 59%;
+    --primary-foreground: 0 0% 8%;
 
-    --secondary: 174 57% 39%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 72 74% 59%;
 
-    --tertiary: 43 76% 66%;
-    --tertiary-foreground: 240 33% 14%;
+    --tertiary: 72 90% 70%;
+    --tertiary-foreground: 0 0% 8%;
 
-    --muted: 30 20% 92%;
-    --muted-foreground: 30 10% 45%;
+    --muted: 72 30% 88%;
+    --muted-foreground: 0 0% 35%;
 
-    --accent: 174 57% 39%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 72 74% 59%;
+    --accent-foreground: 0 0% 8%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 240 33% 14%;
-    --input: 240 33% 14%;
-    --ring: 12 76% 59%;
+    --border: 0 0% 8%;
+    --input: 0 0% 8%;
+    --ring: 72 74% 59%;
 
     --radius: 1rem;
 
     --shadow-offset: 3px;
-    --shadow-color: hsl(240 33% 14%);
+    --shadow-color: hsl(0 0% 8%);
 
     --font-display: 'Fredoka', sans-serif;
     --font-body: 'Space Grotesk', sans-serif;
 
-    --sidebar-background: 30 33% 97%;
-    --sidebar-foreground: 240 33% 14%;
-    --sidebar-primary: 12 76% 59%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 174 57% 39%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 240 33% 14%;
-    --sidebar-ring: 12 76% 59%;
+    --sidebar-background: 72 65% 85%;
+    --sidebar-foreground: 0 0% 8%;
+    --sidebar-primary: 72 74% 59%;
+    --sidebar-primary-foreground: 0 0% 8%;
+    --sidebar-accent: 0 0% 8%;
+    --sidebar-accent-foreground: 72 74% 59%;
+    --sidebar-border: 0 0% 8%;
+    --sidebar-ring: 72 74% 59%;
   }
 }
 
