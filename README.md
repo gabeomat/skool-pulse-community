@@ -95,12 +95,15 @@ The app uses a **Memphis / neo-brutalist** design language:
 
 - **Bold black borders** (2.5px) on cards, inputs, and buttons
 - **Offset box shadows** (`3px 3px 0` solid black)
-- **Vibrant color palette:**
-  - Primary (coral): `hsl(12, 76%, 59%)`
-  - Secondary (teal): `hsl(174, 57%, 39%)`
-  - Tertiary (yellow): `hsl(43, 76%, 66%)`
-  - Background (warm cream): `hsl(30, 33%, 97%)`
-  - Foreground (dark navy): `hsl(240, 33%, 14%)`
+- **Color palette:**
+  - Primary (sky blue): `hsl(193, 59%, 70%)` — used for progress bars, active states, fills
+  - Secondary (near-black): `hsl(0, 0%, 8%)` — text, borders, dark buttons
+  - Tertiary (warm amber): `hsl(30, 90%, 55%)` — accent cards, complementary highlights
+  - Accent (deep teal): `hsl(193, 50%, 35%)` — chart lines, focus elements, AI strategist
+  - Background (soft sky): `hsl(193, 59%, 89%)` — `#d4edf4`
+  - Card (white): `hsl(0, 0%, 100%)`
+  - Foreground (near-black): `hsl(0, 0%, 8%)`
+  - Destructive (red): `hsl(0, 84%, 50%)`
 - **Custom CSS classes:** `memphis-card`, `memphis-card-coral`, `memphis-card-teal`, `memphis-card-yellow`, `memphis-btn-primary`, `memphis-btn-outline`, `memphis-input`
 - **KPI cards** with subtle CSS rotation tilts (`kpi-tilt-1` through `kpi-tilt-5`)
 
