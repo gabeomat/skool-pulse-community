@@ -73,7 +73,7 @@ export default function OverviewTab({ entries, settings, tasks, monthly }: Props
               <XAxis dataKey="date" tick={{ fontSize: 11 }} />
               <YAxis tick={{ fontSize: 11 }} />
               <Tooltip />
-              <Line type="monotone" dataKey="mrr" stroke="hsl(160,50%,30%)" strokeWidth={2.5} dot={{ r: 3 }} />
+              <Line type="monotone" dataKey="mrr" stroke="hsl(193,50%,35%)" strokeWidth={2.5} dot={{ r: 3 }} />
             </LineChart>
           </ResponsiveContainer>
         </div>

@@ -183,7 +183,7 @@ export default function MetricsTab({ entries, settings, monthly }: Props) {
         <div className="memphis-card-coral p-5">
           <h3 className="font-display font-bold text-sm mb-3">MRR Over Time</h3>
           <ResponsiveContainer width="100%" height={200}>
-            <LineChart data={mrrData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="date" tick={{ fontSize: 10 }} /><YAxis tick={{ fontSize: 10 }} /><Tooltip /><Line type="monotone" dataKey="mrr" stroke="hsl(160,50%,30%)" strokeWidth={2} /></LineChart>
+            <LineChart data={mrrData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="date" tick={{ fontSize: 10 }} /><YAxis tick={{ fontSize: 10 }} /><Tooltip /><Line type="monotone" dataKey="mrr" stroke="hsl(193,50%,35%)" strokeWidth={2} /></LineChart>
           </ResponsiveContainer>
         </div>
         <div className="memphis-card-teal p-5">
@@ -195,13 +195,13 @@ export default function MetricsTab({ entries, settings, monthly }: Props) {
         <div className="memphis-card-yellow p-5">
           <h3 className="font-display font-bold text-sm mb-3">Traffic & Discovery</h3>
           <ResponsiveContainer width="100%" height={200}>
-            <LineChart data={trafficData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="date" tick={{ fontSize: 10 }} /><YAxis yAxisId="left" tick={{ fontSize: 10 }} /><YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10 }} /><Tooltip /><Line yAxisId="left" type="monotone" dataKey="traffic" stroke="hsl(160,50%,30%)" strokeWidth={2} /><Line yAxisId="right" type="monotone" dataKey="discovery" stroke="hsl(30,90%,55%)" strokeWidth={2} /><Legend /></LineChart>
+            <LineChart data={trafficData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="date" tick={{ fontSize: 10 }} /><YAxis yAxisId="left" tick={{ fontSize: 10 }} /><YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10 }} /><Tooltip /><Line yAxisId="left" type="monotone" dataKey="traffic" stroke="hsl(193,50%,35%)" strokeWidth={2} /><Line yAxisId="right" type="monotone" dataKey="discovery" stroke="hsl(30,90%,55%)" strokeWidth={2} /><Legend /></LineChart>
           </ResponsiveContainer>
         </div>
         <div className="memphis-card p-5 border-t-4 border-t-secondary">
           <h3 className="font-display font-bold text-sm mb-3">Community Activity</h3>
           <ResponsiveContainer width="100%" height={200}>
-            <BarChart data={activityData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="date" tick={{ fontSize: 10 }} /><YAxis tick={{ fontSize: 10 }} /><Tooltip /><Bar dataKey="profile" fill="hsl(72,74%,52%)" name="Profile" /><Bar dataKey="group" fill="hsl(160,50%,30%)" name="Group" /><Legend /></BarChart>
+            <BarChart data={activityData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="date" tick={{ fontSize: 10 }} /><YAxis tick={{ fontSize: 10 }} /><Tooltip /><Bar dataKey="profile" fill="hsl(193,59%,70%)" name="Profile" /><Bar dataKey="group" fill="hsl(193,50%,35%)" name="Group" /><Legend /></BarChart>
           </ResponsiveContainer>
         </div>
       </div>
