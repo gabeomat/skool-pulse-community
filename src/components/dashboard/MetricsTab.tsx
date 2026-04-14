@@ -420,14 +420,7 @@ function MonthlyRevenueInput({ label, field, monthlyRevenue }: { label: string; 
       toast.success('Saved!');
       setSaved(true);
     }
-  };
-    if (result?.error) {
-      toast.error('Failed to save');
-    } else {
-      toast.success('Saved!');
-      setSaved(true);
-    }
-  };
+    };
 
   return (
     <div className="bg-card p-3 rounded-lg border-2 border-foreground">
