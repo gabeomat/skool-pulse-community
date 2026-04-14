@@ -214,6 +214,7 @@ src/
 │   ├── Dashboard.tsx                # Tab layout (Overview, Metrics, Tasks, Settings)
 │   └── NotFound.tsx
 ├── components/
+│   ├── NavLink.tsx                  # Reusable navigation link component
 │   └── dashboard/
 │       ├── OverviewTab.tsx          # KPIs + snapshot + AI + MRR chart
 │       ├── MetricsTab.tsx           # Daily entry form + acquisitions + monthly revenue + charts
