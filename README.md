@@ -1,6 +1,6 @@
 # Skool Community Tracker
 
-A personal dashboard for **Skool community owners** to track daily metrics, manage recurring tasks, import historical member data from CSV exports, and get AI-powered strategic insights — all in one place.
+A personal dashboard for **Skool community owners** to track daily metrics, log member acquisitions, manage recurring tasks, and get AI-powered strategic insights — all in one place.
 
 ---
 
@@ -9,8 +9,8 @@ A personal dashboard for **Skool community owners** to track daily metrics, mana
 This is a single-user SaaS-style dashboard designed for solopreneurs running paid Skool communities. It helps you:
 
 1. **Track daily Skool metrics** — MRR, retention, members, traffic, discovery, profile/group activity, plus qualitative CEO notes (biggest win, bottleneck, real priority).
-2. **Track monthly revenue** — New MRR and churn revenue per month, with automatic churn % calculation.
-3. **Import historical data from Skool CSV exports** — Upload your "Active Members" and "Churned Members" CSVs to automatically reconstruct monthly history (member counts, MRR, new MRR, churn revenue).
+2. **Log member acquisitions** — Quick-select tier price and interval (monthly/annual/free) with optional source note. Acquisitions auto-update MRR and member count from a baseline.
+3. **Track monthly revenue** — Manually enter monthly new MRR, churn revenue, and churn % (metrics available once a month from Skool).
 4. **Manage weighted daily tasks** — A task tracker with 3 categories and impact weights (x1–x5) plus a 35-day visual heatmap.
 5. **Get AI strategic insights** — An AI Strategist analyzes your metrics, trends, and community context to give you actionable advice.
 
@@ -20,14 +20,15 @@ This is a single-user SaaS-style dashboard designed for solopreneurs running pai
 
 ### Overview Tab
 - **MRR Goal Progress Bar** — Visual bar showing progress toward your MRR target.
-- **KPI Cards** — Current MRR (with % change from start), Members, Retention, Avg Engagement, Days Tracked.
-- **Strategic Snapshot** — Auto-generated signal cards comparing latest vs previous entry: "What Changed", "What Looks Off", "What to Focus on Next", plus CEO notes (Biggest Win, Bottleneck, Real Priority).
-- **AI Strategist Card** — On-demand AI analysis returning: Main Insight, Biggest Risk, Best Next Move, and Deprioritize. Cached per date. Uses community context + 5-day trends + 3-month revenue data.
+- **KPI Cards** — Current MRR (baseline + acquisition MRR), Members (baseline + acquisitions), Retention, Avg Engagement, Days Tracked, New via Acquisitions.
+- **Strategic Snapshot** — Auto-generated signal cards comparing latest vs previous entry: "What Changed", "What Looks Off", "What to Focus on Next", plus CEO notes.
+- **AI Strategist Card** — On-demand AI analysis returning: Main Insight, Biggest Risk, Best Next Move, and Deprioritize. Cached per date.
 - **MRR Trend Chart** — Line chart of MRR over time.
 
 ### Skool Metrics Tab
 - **Daily Entry Form** — Date picker defaulting to yesterday. Fields: MRR, Retention %, Members, Traffic, Discovery, Profile Activity, Group Activity, One Thing, Biggest Win, Biggest Bottleneck, Real Priority. Pre-fills from previous entry for numeric fields.
-- **Monthly Revenue Section** — Month picker with New MRR and Churn Revenue inputs, auto-calculated churn %, history table.
+- **Log Acquisition** — Quick-select with count, tier price, interval (monthly/annual/free), and optional note (e.g. "paid ads", "organic", "YouTube"). Each acquisition adds to the running MRR and member totals.
+- **Monthly Revenue Section** — Three manual input cards: Monthly New MRR, Monthly Churn Revenue, Monthly Churn %. These are entered once a month from Skool community data.
 - **KPI Summary Cards** — Latest MRR, Retention, Members, Avg Traffic, Avg Discovery.
 - **Charts** — MRR over time, Retention %, Traffic & Discovery (dual axis), Community Activity (bar chart: profile vs group).
 - **Data Table** — All daily entries with click-to-edit. Export to CSV button.
@@ -44,30 +45,10 @@ This is a single-user SaaS-style dashboard designed for solopreneurs running pai
 - **Date navigation** — Browse between days with prev/next arrows.
 
 ### Settings Tab
-- **CSV Import** — Upload Active Members CSV and/or Churned Members CSV from Skool. Preview shows active count, churned count, date range, months, and latest snapshot. Confirm to import and backfill `daily_entries` (1st-of-month snapshots) and `monthly_entries`.
 - **Community Name** — Displayed in the header.
 - **MRR Goal** — Target for the progress bar (default $5,000).
+- **Membership Tiers** — Configurable tier labels and prices used for acquisition quick-select.
 - **Community Context** — Free-text (max 500 words) describing your niche, audience, and goals. Fed to the AI Strategist for personalized advice.
-
----
-
-## CSV Import Logic
-
-The app parses Skool's member export CSVs (Active Members + Churned Members). Expected columns:
-
-| Column | Required | Notes |
-|--------|----------|-------|
-| `JoinedDate` (or `Joined Date`) | ✅ | Date the member joined |
-| `Price` | ✅ | Subscription price (0 = free member) |
-| `RecurringInterval` (or `Recurring Interval`) | Optional | `month` or `year`. Defaults to `month` |
-| `LTV` | Optional | Lifetime value, used to estimate churn date for churned members |
-
-### Reconstruction algorithm:
-1. **Active members** are counted in every month from their join date through the current month.
-2. **Churned members** are estimated to have been active from join date through `joinDate + (LTV / Price)` billing periods. For annual members, each period = 12 months.
-3. **Current month exception**: Churned members are always excluded from the current month's totals (they're definitively gone).
-4. **MRR calculation**: Annual members contribute `price / 12` per month. Free members contribute $0 to MRR but are counted in member totals.
-5. Monthly snapshots include: total members, total MRR, new MRR (from members joining that month), and churn revenue (from members churning that month).
 
 ---
 
@@ -96,11 +77,11 @@ The app uses a **Memphis / neo-brutalist** design language:
 - **Bold black borders** (2.5px) on cards, inputs, and buttons
 - **Offset box shadows** (`3px 3px 0` solid black)
 - **Color palette:**
-  - Primary (sky blue): `hsl(193, 59%, 70%)` — used for progress bars, active states, fills
+  - Primary (sky blue): `hsl(193, 59%, 70%)` — progress bars, active states, fills
   - Secondary (near-black): `hsl(0, 0%, 8%)` — text, borders, dark buttons
-  - Tertiary (warm amber): `hsl(30, 90%, 55%)` — accent cards, complementary highlights
+  - Tertiary (warm amber): `hsl(30, 90%, 55%)` — accent cards, highlights
   - Accent (deep teal): `hsl(193, 50%, 35%)` — chart lines, focus elements, AI strategist
-  - Background (soft sky): `hsl(193, 59%, 89%)` — `#d4edf4`
+  - Background (soft sky): `hsl(193, 59%, 89%)`
   - Card (white): `hsl(0, 0%, 100%)`
   - Foreground (near-black): `hsl(0, 0%, 8%)`
   - Destructive (red): `hsl(0, 84%, 50%)`
@@ -112,7 +93,7 @@ The app uses a **Memphis / neo-brutalist** design language:
 ## Database Schema
 
 ### `daily_entries`
-Stores one row per user per date (monthly snapshots from CSV import land on the 1st of each month).
+Stores one row per user per date for daily Skool metrics.
 
 | Column | Type | Notes |
 |--------|------|-------|
@@ -132,8 +113,21 @@ Stores one row per user per date (monthly snapshots from CSV import land on the 
 | real_priority | text | CEO note |
 | tier_conversions | jsonb | Reserved for tier tracking |
 
-### `monthly_entries`
-One row per user per month for revenue tracking.
+### `acquisitions`
+Logs individual member acquisition events. Used to calculate running MRR and member count from baseline.
+
+| Column | Type | Notes |
+|--------|------|-------|
+| id | uuid (PK) | Auto-generated |
+| user_id | uuid | References auth user |
+| date | date | Acquisition date |
+| count | integer | Number of members acquired |
+| tier_price | numeric | Price per member |
+| interval | text | `month`, `year`, or `free` |
+| note | text | Source note (e.g. "paid ads", "organic") |
+
+### `monthly_revenue`
+Manual monthly revenue tracking — entered once a month from Skool data.
 
 | Column | Type | Notes |
 |--------|------|-------|
@@ -142,6 +136,7 @@ One row per user per month for revenue tracking.
 | month | date | First of month (YYYY-MM-01) |
 | new_mrr | numeric | New MRR added this month |
 | churn_revenue | numeric | Revenue lost to churn |
+| churn_percent | numeric | Churn percentage for the month |
 
 ### `tasks`
 Weighted daily tasks with categories.
@@ -202,9 +197,7 @@ Email/password auth via Supabase Auth. No social login. The app shows:
 - **Input**: Today's metrics, 5-day trend, 3-month revenue history, community context, latest churn %
 - **AI Model**: Google Gemini 3 Flash (via Lovable AI Gateway)
 - **Output**: JSON with `main_insight`, `biggest_risk`, `best_next_move`, `deprioritize`
-- **Prompt role**: "Strategic advisor for Skool community owners" — specific, data-driven, actionable, references actual numbers
 - **Caching**: Result is upserted into `ai_insights` table, keyed by `(user_id, date, module)`
-- **Error handling**: 429 (rate limit), 402 (credits exhausted), generic errors
 
 ---
 
@@ -223,9 +216,9 @@ src/
 ├── components/
 │   └── dashboard/
 │       ├── OverviewTab.tsx          # KPIs + snapshot + AI + MRR chart
-│       ├── MetricsTab.tsx           # Daily entry form + monthly revenue + charts + table
+│       ├── MetricsTab.tsx           # Daily entry form + acquisitions + monthly revenue + charts
 │       ├── TasksTab.tsx             # Weighted task manager + heatmap
-│       ├── SettingsTab.tsx          # CSV import + community settings
+│       ├── SettingsTab.tsx          # Community settings + tiers + context
 │       ├── KpiCard.tsx              # Reusable KPI display card
 │       ├── MrrGoalBar.tsx           # Progress bar toward MRR goal
 │       ├── StrategicSnapshot.tsx    # Auto-generated signal analysis
@@ -233,11 +226,11 @@ src/
 ├── hooks/
 │   ├── useAuth.tsx                  # Auth context provider
 │   ├── useDailyEntries.tsx          # CRUD for daily_entries
-│   ├── useMonthlyEntries.tsx        # CRUD for monthly_entries
+│   ├── useAcquisitions.tsx          # CRUD for acquisitions + MRR breakdown
+│   ├── useMonthlyRevenue.tsx        # CRUD for monthly_revenue
 │   ├── useTasks.tsx                 # CRUD for tasks + auto-seeding
 │   └── useSettings.tsx              # CRUD for user_settings
 ├── lib/
-│   ├── csvImport.ts                 # CSV parser + history reconstruction
 │   └── utils.ts                     # Tailwind merge utility
 └── integrations/supabase/
     ├── client.ts                    # Supabase client (auto-generated)
@@ -251,9 +244,23 @@ supabase/
 
 ---
 
+## MRR & Member Calculation
+
+The app uses a **baseline + acquisitions** model:
+
+1. **Baseline**: The first daily entry's MRR and member count serve as the starting point (entered manually when first setting up).
+2. **Acquisitions**: Each logged acquisition adds to the running total:
+   - Monthly members: `price × count` added to MRR
+   - Annual members: `(price / 12) × count` added to MRR
+   - Free members: counted in member totals but $0 MRR
+3. **Current MRR** = baseline MRR + sum of all acquisition MRR
+4. **Current Members** = baseline members + sum of all acquisition counts
+
+---
+
 ## Default Task Configuration
 
-Tasks are auto-seeded for each new day. The defaults:
+Tasks are auto-seeded for each new day:
 
 **Daily Ops** (⚙️)
 | Task | Weight |
@@ -286,14 +293,3 @@ Tasks are auto-seeded for each new day. The defaults:
 | `VITE_SUPABASE_URL` | Supabase project URL |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase anon/public key |
 | `LOVABLE_API_KEY` | AI Gateway key (Edge Function secret, not in `.env`) |
-
----
-
-## How to Run Locally
-
-```bash
-npm install
-npm run dev
-```
-
-Requires a Supabase project with the schema described above, plus the `ai-strategist` Edge Function deployed.
